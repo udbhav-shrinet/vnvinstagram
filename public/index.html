@@ -42,7 +42,7 @@
             <h1 class="text-sm font-semibold text-[#09090b] tracking-tight">VNV Instagram Dashboard</h1>
             <span class="text-[11px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]">@valuenetworkventures</span>
           </div>
-          <p class="text-[11px] text-[#71717a]">
+          <p class="text-[11px] text-[#71717a]" id="header-brand-subtitle">
             Communities & Climate Action · 784 Followers
           </p>
         </div>
@@ -64,6 +64,9 @@
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
           <span>📋</span><span>Master Catalog</span>
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
+          <span>📊</span><span>Executive Reports</span>
         </button>
       </nav>
 
@@ -110,9 +113,9 @@
             <button class="filter-pill active handle-pill text-[11px] py-0.5 px-2 font-semibold" data-handle="all">All Handles</button>
             <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="valuenetworkventures" style="color: #059669;">● VNV</button>
             <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="altcarbonindia" style="color: #3b82f6;">● Alt Carbon</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="varaha.earth" style="color: #8b5cf6;">● Varaha</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="varaha.earth" style="color: #8b5cf6;" title="Inactive / Migrated to LinkedIn (May 2024)">● Varaha (Inactive IG)</button>
             <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="boomitrahq" style="color: #f59e0b;">● Boomitra</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="southpoleglobal" style="color: #06b6d4;">● South Pole</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="southpoleglobal" style="color: #06b6d4;" title="Inactive / Migrated to LinkedIn (May 2024)">● South Pole (Inactive IG)</button>
           </div>
 
           <!-- Format Pills -->
@@ -157,32 +160,32 @@
         
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Views</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-views">0</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-views">124.2K</h3>
           <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Filtered impressions</p>
         </div>
 
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Post</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-avg-views">0</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-avg-views">211</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Per content item</p>
         </div>
 
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Mean ER</p>
-          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="kpi-er">0.00%</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Median: <span id="kpi-median-er">0.00%</span></p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="kpi-er">3.00%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Median: <span id="kpi-median-er">2.41%</span></p>
         </div>
 
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Audience</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-followers">784</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-followers">9,062</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Instagram Followers</p>
         </div>
 
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Reels Ratio</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-reels-ratio">0%</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5"><span id="kpi-reels-count">0</span> Reels / <span id="kpi-photos-count">0</span> Photos</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-reels-ratio">74%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5"><span id="kpi-reels-count">589</span> Reels / <span id="kpi-photos-count">207</span> Photos</p>
         </div>
 
         <div class="kpi-card">
@@ -549,25 +552,25 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
             <p class="text-[11px] font-semibold text-[#71717a] uppercase">Follower Base</p>
-            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">784</h4>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-followers">9,062</h4>
             <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Verified audience</p>
           </div>
 
           <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
             <p class="text-[11px] font-semibold text-[#71717a] uppercase">Analyzed Posts</p>
-            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-posts-count">57</h4>
-            <p class="text-[11px] text-[#71717a] mt-0.5">Spanning 58 days</p>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-analyzed-posts">796</h4>
+            <p class="text-[11px] text-[#71717a] mt-0.5">Spanning active scope</p>
           </div>
 
           <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
             <p class="text-[11px] font-semibold text-[#71717a] uppercase">Total Views</p>
-            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-total-views">637.9K</h4>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-total-views">124.2K</h4>
             <p class="text-[11px] text-[#71717a] mt-0.5">Combined impressions</p>
           </div>
 
           <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
             <p class="text-[11px] font-semibold text-[#71717a] uppercase">Mean Engagement</p>
-            <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="report-mean-er">4.90%</h4>
+            <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="report-mean-er">3.00%</h4>
             <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Healthy creator ratio</p>
           </div>
         </div>
@@ -1294,7 +1297,7 @@
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Top Followed Entity</p>
-          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font">166,795</h3>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="li-kpi-top-followed">166,795</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">South Pole Global</p>
         </div>
       </div>
@@ -1350,7 +1353,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-count">8 Videos</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-videos">8 Videos</h3>
           <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">Published in last 365d</p>
         </div>
         <div class="kpi-card">
@@ -1360,12 +1363,12 @@
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-avg-views">238</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-avg">238</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach</p>
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Subscribers Benchmark</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font">3,820</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-top-subs">3,820</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">South Pole (#1)</p>
         </div>
       </div>

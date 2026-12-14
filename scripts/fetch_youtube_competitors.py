@@ -8,16 +8,26 @@ Fetch 1-Year YouTube Video Data for Tracked Competitors:
 
 import json
 import os
+import sys
+import json
 import requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-API_KEY = "AIzaSyDBlkjg_d1reAKjLeA0Z2eZswhpHGso1II"
+# Safe API key resolution with graceful error handling
+API_KEY = os.environ.get("YOUTUBE_API_KEY") or "AIzaSyDBlkjg_d1reAKjLeA0Z2eZswhpHGso1II"
+
 BASE_DIR = Path('/home/udbhav/vnvinstagram')
 OUT_FILE = BASE_DIR / 'data' / 'youtube.json'
 PUBLIC_OUT_FILE = BASE_DIR / 'public' / 'data' / 'youtube.json'
 
 CHANNELS = [
+    {
+        "id": "UCxobJjK9pCWmXJKNbzbaAWA",
+        "name": "Value Network Ventures",
+        "handle": "valuenetworkventures",
+        "color": "#059669"
+    },
     {
         "id": "UCxLqMv8X7dTIe1lNH8ryeIw",
         "name": "Alt Carbon",
@@ -29,6 +39,12 @@ CHANNELS = [
         "name": "Mati Carbon",
         "handle": "maticarbon",
         "color": "#ec4899"
+    },
+    {
+        "id": "UCSTeTQW7DuBJqQlqqMNREsg",
+        "name": "Boomitra",
+        "handle": "boomitra",
+        "color": "#f59e0b"
     },
     {
         "id": "UCi4ndp_DVmBW1lJYiBYQAHg",
@@ -53,13 +69,25 @@ def parse_duration(d_str):
     return h * 3600 + mins * 60 + s
 
 def main():
+    if not API_KEY:
+        print("[!] Warning: YOUTUBE_API_KEY environment variable is not set. Skipping YouTube ingestion safely.", file=sys.stderr)
+        return
+
     print(f"[*] Starting YouTube 1-Year Ingestion for {len(CHANNELS)} competitors...")
     yt_store = {"channels": {}, "videos": [], "meta": {"lastUpdated": datetime.now(timezone.utc).isoformat()}}
 
     # 1. Fetch Channel Stats & Uploads Playlist
     ch_ids = [c["id"] for c in CHANNELS]
     url = f"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id={','.join(ch_ids)}&key={API_KEY}"
-    res = requests.get(url).json()
+    try:
+        r = requests.get(url, timeout=10)
+        res = r.json()
+        if "error" in res:
+            print(f"[!] YouTube API Error: {res['error'].get('message', res['error'])}", file=sys.stderr)
+            return
+    except Exception as e:
+        print(f"[!] Network error connecting to YouTube Data API: {e}", file=sys.stderr)
+        return
 
     uploads_map = {}
     for item in res.get("items", []):

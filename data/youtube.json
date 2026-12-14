@@ -1,16 +1,5 @@
 {
   "channels": {
-    "maticarbon": {
-      "channelId": "UCSMNbOshi1ZyP7Nt0pManaQ",
-      "title": "MATI Carbon",
-      "handle": "maticarbon",
-      "color": "#ec4899",
-      "subscribers": 194,
-      "totalVideos": 8,
-      "totalViews": 6288,
-      "thumbnail": "https://yt3.ggpht.com/5eZaomyREtiQqEJryb__6OmSMOZc8wZXm3Y8hZqq78xMeCPOIJEvdSAmqVgIZdIPSxkdnmiO=s88-c-k-c0x00ffffff-no-rj",
-      "customUrl": "@mati_carbon"
-    },
     "altcarbon": {
       "channelId": "UCxLqMv8X7dTIe1lNH8ryeIw",
       "title": "Alt Carbon",
@@ -22,6 +11,28 @@
       "thumbnail": "https://yt3.ggpht.com/7jl7w7stToexB5MQB3DG-4aeeDja6oTECMpK9vgrWniRRCA5iz3tlSb0l9uUEOxX_ll5Yly6WJM=s88-c-k-c0x00ffffff-no-rj",
       "customUrl": "@alt-carbon"
     },
+    "valuenetworkventures": {
+      "channelId": "UCxobJjK9pCWmXJKNbzbaAWA",
+      "title": "VNV - Value Network Ventures",
+      "handle": "valuenetworkventures",
+      "color": "#059669",
+      "subscribers": 32,
+      "totalVideos": 1,
+      "totalViews": 470,
+      "thumbnail": "https://yt3.ggpht.com/XuyMzVFvfuoGtVzxkivkSsJ7tZrDCCIYF4_gWbmpt0koAkh7S4BQ664n3xj2W-8VT1OxaeyZ=s88-c-k-c0x00ffffff-no-rj",
+      "customUrl": "@vnv-earth"
+    },
+    "maticarbon": {
+      "channelId": "UCSMNbOshi1ZyP7Nt0pManaQ",
+      "title": "MATI Carbon",
+      "handle": "maticarbon",
+      "color": "#ec4899",
+      "subscribers": 194,
+      "totalVideos": 8,
+      "totalViews": 6288,
+      "thumbnail": "https://yt3.ggpht.com/5eZaomyREtiQqEJryb__6OmSMOZc8wZXm3Y8hZqq78xMeCPOIJEvdSAmqVgIZdIPSxkdnmiO=s88-c-k-c0x00ffffff-no-rj",
+      "customUrl": "@mati_carbon"
+    },
     "southpole": {
       "channelId": "UCi4ndp_DVmBW1lJYiBYQAHg",
       "title": "South Pole",
@@ -32,6 +43,17 @@
       "totalViews": 428987,
       "thumbnail": "https://yt3.ggpht.com/wDJvxtlv_Fg77tzjvqW8aePaU52XXlp-_1JFLxgIi3T8yO-HWpUUZQTSo0akXD8y7LOeDL-zlBo=s88-c-k-c0x00ffffff-no-rj",
       "customUrl": "@southpole"
+    },
+    "boomitra": {
+      "channelId": "UCSTeTQW7DuBJqQlqqMNREsg",
+      "title": "Boomitra",
+      "handle": "boomitra",
+      "color": "#f59e0b",
+      "subscribers": 190,
+      "totalVideos": 0,
+      "totalViews": 0,
+      "thumbnail": "https://yt3.ggpht.com/iLIiE4Z6wkm4k1Qqh31K0OjFIzWsI16jXaTl8Ec-zo1Wi2ZgAmdtSyOxXcNoMNno-NsZFNpVWQ=s88-c-k-c0x00ffffff-no-rj",
+      "customUrl": "@boomitra"
     }
   },
   "videos": [
@@ -197,7 +219,7 @@
     }
   ],
   "meta": {
-    "lastUpdated": "2026-12-14T08:45:00.464977+00:00",
+    "lastUpdated": "2026-12-14T10:42:05.705191+00:00",
     "totalVideos1Year": 8
   }
 }

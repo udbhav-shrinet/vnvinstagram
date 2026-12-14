@@ -169,7 +169,8 @@
           "reactions": 542,
           "comments": 38,
           "reposts": 44,
-          "type": "Mega Deal Announcement",
+          "type": "Historical Benchmark (Mega Deal)",
+          "isHistoricalBenchmark": true,
           "url": "https://www.linkedin.com/posts/alt-carbon_activity-7471088706276405248-FZSG",
           "timestamp": 1781222400000,
           "dateStr": "Jun 12, 2026",
@@ -1087,7 +1088,8 @@
       "reactions": 542,
       "comments": 38,
       "reposts": 44,
-      "type": "Mega Deal Announcement",
+      "type": "Historical Benchmark (Mega Deal)",
+      "isHistoricalBenchmark": true,
       "url": "https://www.linkedin.com/posts/alt-carbon_activity-7471088706276405248-FZSG",
       "timestamp": 1781222400000,
       "dateStr": "Jun 12, 2026",
@@ -1100,6 +1102,6 @@
   "meta": {
     "scope": "Past 4 Months (Aug 14 - Dec 14, 2026)",
     "totalPosts": 32,
-    "lastUpdated": "2026-12-14T08:56:22.014045+00:00"
+    "lastUpdated": "2026-12-14T10:40:59.376927+00:00"
   }
 }

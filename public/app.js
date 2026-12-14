@@ -293,6 +293,33 @@
     document.getElementById('kpi-cadence').textContent = cadence;
     document.getElementById('kpi-peak-hour').textContent = `${String(peakHour).padStart(2, '0')}:00`;
 
+    // 1. Dynamic Audience Follower Count (#kpi-followers) & Header Subtitle
+    let activeFollowers = 0;
+    const allAccounts = Object.values(state.accounts || {});
+    if (state.selectedHandles.includes('all')) {
+      activeFollowers = allAccounts.reduce((sum, acc) => sum + (acc.profile?.followers || 0), 0);
+      const subEl = document.getElementById('header-brand-subtitle');
+      if (subEl) subEl.textContent = `All Tracked Entities (5 Handles · ${formatNum(activeFollowers)} Followers)`;
+    } else {
+      activeFollowers = state.selectedHandles.reduce((sum, h) => {
+        const acc = state.accounts[h];
+        return sum + (acc?.profile?.followers || 0);
+      }, 0);
+      const subEl = document.getElementById('header-brand-subtitle');
+      if (subEl) {
+        if (state.selectedHandles.length === 1) {
+          const h = state.selectedHandles[0];
+          const acc = state.accounts[h];
+          const name = acc?.profile?.name || h;
+          subEl.textContent = `${name} (@${h} · ${formatNum(activeFollowers)} Followers)`;
+        } else {
+          subEl.textContent = `Custom Cohort (${state.selectedHandles.length} Handles · ${formatNum(activeFollowers)} Followers)`;
+        }
+      }
+    }
+    const folEl = document.getElementById('kpi-followers');
+    if (folEl) folEl.textContent = formatNum(activeFollowers);
+
     // Word Cloud
     const wcContainer = document.getElementById('word-cloud-container');
     if (wcContainer) {
@@ -1126,7 +1153,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
   // Reports View
   function renderReports() {
-    const posts = state.allPosts;
+    const posts = state.filteredPosts;
     const now = Date.now();
     const weekCutoff = now - (7 * 86400 * 1000);
     const monthCutoff = now - (30 * 86400 * 1000);
@@ -1137,6 +1164,26 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     const weekViews = weekPosts.reduce((s, p) => s + (p.views || 0), 0);
     const monthViews = monthPosts.reduce((s, p) => s + (p.views || 0), 0);
     const allViews = posts.reduce((s, p) => s + (p.views || 0), 0);
+
+    // Dynamic Reports KPI Header Ribbon
+    const repViewsEl = document.getElementById('report-total-views');
+    if (repViewsEl) repViewsEl.textContent = formatNum(allViews);
+
+    const repPostsEl = document.getElementById('report-analyzed-posts') || document.getElementById('report-posts-count');
+    if (repPostsEl) repPostsEl.textContent = posts.length.toLocaleString();
+
+    let repFollowers = 0;
+    if (state.selectedHandles.includes('all')) {
+      repFollowers = Object.values(state.accounts || {}).reduce((sum, acc) => sum + (acc.profile?.followers || 0), 0);
+    } else {
+      repFollowers = state.selectedHandles.reduce((sum, h) => sum + (state.accounts[h]?.profile?.followers || 0), 0);
+    }
+    const repFolEl = document.getElementById('report-followers');
+    if (repFolEl) repFolEl.textContent = formatNum(repFollowers);
+
+    const meanER = posts.length ? (posts.reduce((s, p) => s + (p.engagementRate || 0), 0) / posts.length).toFixed(2) : '0.00';
+    const repErEl = document.getElementById('report-mean-er');
+    if (repErEl) repErEl.textContent = `${meanER}%`;
 
     const vContainer = document.getElementById('reports-views-matrix');
     if (vContainer) {
@@ -1895,6 +1942,24 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     if (!state.linkedinData) return;
     const { companies, posts } = state.linkedinData;
     
+    // Dynamic LinkedIn KPI Ribbon
+    const totalLiPosts = posts.length;
+    const totalLiReactions = posts.reduce((sum, p) => sum + (p.reactions || 0), 0);
+    const avgLiReactions = totalLiPosts ? Math.round(totalLiReactions / totalLiPosts) : 0;
+    const topFollowed = Math.max(...Object.values(companies).map(c => c.followers || 0));
+
+    const liPostsEl = document.getElementById('li-kpi-posts');
+    if (liPostsEl) liPostsEl.textContent = totalLiPosts;
+
+    const liReactionsEl = document.getElementById('li-kpi-reactions');
+    if (liReactionsEl) liReactionsEl.textContent = totalLiReactions.toLocaleString();
+
+    const liAvgEl = document.getElementById('li-kpi-avg-reactions');
+    if (liAvgEl) liAvgEl.textContent = avgLiReactions.toLocaleString();
+
+    const liTopEl = document.getElementById('li-kpi-top-followed');
+    if (liTopEl) liTopEl.textContent = topFollowed.toLocaleString();
+
     // 1. Follower Chart
     const ctxFollowers = document.getElementById('chart-li-followers');
     if (ctxFollowers) {
@@ -1998,6 +2063,24 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   function renderYouTubeIntel() {
     if (!state.youtubeData) return;
     const { channels, videos } = state.youtubeData;
+
+    // Dynamic YouTube KPI Ribbon
+    const totalVideos = videos.length;
+    const totalViews = videos.reduce((sum, v) => sum + (v.views || 0), 0);
+    const avgViews = totalVideos ? Math.round(totalViews / totalVideos) : 0;
+    const topSubs = Math.max(...Object.values(channels).map(c => c.subscribers || 0));
+
+    const ytVideosEl = document.getElementById('yt-kpi-videos') || document.getElementById('yt-kpi-count');
+    if (ytVideosEl) ytVideosEl.textContent = `${totalVideos} Videos`;
+
+    const ytViewsEl = document.getElementById('yt-kpi-views');
+    if (ytViewsEl) ytViewsEl.textContent = totalViews.toLocaleString();
+
+    const ytAvgEl = document.getElementById('yt-kpi-avg') || document.getElementById('yt-kpi-avg-views');
+    if (ytAvgEl) ytAvgEl.textContent = avgViews.toLocaleString();
+
+    const ytSubsEl = document.getElementById('yt-kpi-top-subs');
+    if (ytSubsEl) ytSubsEl.textContent = topSubs.toLocaleString();
 
     // 1. YouTube Views Chart
     const ctxViews = document.getElementById('chart-yt-views');

@@ -139,7 +139,8 @@ COMPANIES = {
                 "reactions": 542,
                 "comments": 38,
                 "reposts": 44,
-                "type": "Mega Deal Announcement",
+                "type": "Historical Benchmark (Mega Deal)",
+                "isHistoricalBenchmark": True,
                 "url": "https://www.linkedin.com/posts/alt-carbon_activity-7471088706276405248-FZSG"
             },
             {
