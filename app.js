@@ -56,10 +56,10 @@
   async function loadData() {
     try {
       const [instaRes, trendsRes, liRes, ytRes] = await Promise.all([
-        fetch('./data/instagram.json?v=4.2'),
-        fetch('./data/trends.json?v=4.2').catch(() => ({ ok: false })),
-        fetch('./data/linkedin.json?v=4.2').catch(() => ({ ok: false })),
-        fetch('./data/youtube.json?v=4.2').catch(() => ({ ok: false }))
+        fetch('./data/instagram.json?v=4.5'),
+        fetch('./data/trends.json?v=4.5').catch(() => ({ ok: false })),
+        fetch('./data/linkedin.json?v=4.5').catch(() => ({ ok: false })),
+        fetch('./data/youtube.json?v=4.5').catch(() => ({ ok: false }))
       ]);
 
       if (instaRes.ok) {
@@ -1244,6 +1244,92 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
         </div>
       `;
     }
+
+    // Comparative Executive Analytics Charts
+    const ctxYield = document.getElementById('chart-reports-yield');
+    if (ctxYield) {
+      const yieldMap = {};
+      const yieldColors = {};
+      posts.forEach(p => {
+        const b = p.brandName || p.handle;
+        if (!yieldMap[b]) yieldMap[b] = { views: 0, reels: 0 };
+        if (p.isReel) {
+          yieldMap[b].views += (p.views || 0);
+          yieldMap[b].reels++;
+        }
+        if (!yieldColors[b]) yieldColors[b] = p.color || '#059669';
+      });
+
+      const labels = Object.keys(yieldMap);
+      const data = labels.map(l => yieldMap[l].reels ? Math.round(yieldMap[l].views / yieldMap[l].reels) : 0);
+      const colors = labels.map(l => yieldColors[l]);
+
+      if (state.charts.reportsYield) state.charts.reportsYield.destroy();
+      state.charts.reportsYield = new Chart(ctxYield, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Avg Views / Reel',
+            data: data,
+            backgroundColor: colors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 10 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    const ctxQuarters = document.getElementById('chart-reports-quarters');
+    if (ctxQuarters) {
+      const quarters = ['2025 Q1', '2025 Q2', '2025 Q3', '2025 Q4', '2026 Q1', '2026 Q2', '2026 Q3', '2026 Q4'];
+      const qMap = {};
+      quarters.forEach(q => { qMap[q] = 0; });
+
+      posts.forEach(p => {
+        const d = new Date(p.timestamp);
+        const y = d.getFullYear();
+        const m = d.getMonth();
+        const qNum = Math.floor(m / 3) + 1;
+        const key = `${y} Q${qNum}`;
+        if (qMap[key] !== undefined) qMap[key]++;
+      });
+
+      if (state.charts.reportsQuarters) state.charts.reportsQuarters.destroy();
+      state.charts.reportsQuarters = new Chart(ctxQuarters, {
+        type: 'line',
+        data: {
+          labels: quarters,
+          datasets: [{
+            label: 'Posts Output',
+            data: quarters.map(q => qMap[q]),
+            borderColor: '#7c3aed',
+            backgroundColor: 'rgba(124, 58, 237, 0.1)',
+            fill: true,
+            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 9 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
   }
 
   function renderCompetitorTrends() {
@@ -2038,11 +2124,52 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
-    // 3. Render Post Feed
+    // 3. Workforce / Team Size Comparison
+    const ctxWorkforce = document.getElementById('chart-li-workforce');
+    if (ctxWorkforce) {
+      const labels = Object.values(companies).map(c => c.name);
+      const data = Object.values(companies).map(c => c.employees || 0);
+      const colors = Object.values(companies).map(c => c.color);
+
+      if (state.charts.liWorkforce) state.charts.liWorkforce.destroy();
+      state.charts.liWorkforce = new Chart(ctxWorkforce, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Reported Team Size',
+            data: data,
+            backgroundColor: colors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 9 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 4. Render Post Feed with Filter Support
     const feed = document.getElementById('li-posts-container');
+    const selectedOrg = state.liSelectedOrg || 'all';
+    const query = (state.liSearchQuery || '').toLowerCase();
+
+    let filteredLiPosts = posts;
+    if (selectedOrg !== 'all') {
+      filteredLiPosts = filteredLiPosts.filter(p => p.slug === selectedOrg);
+    }
+    if (query) {
+      filteredLiPosts = filteredLiPosts.filter(p => (p.text || '').toLowerCase().includes(query) || (p.company || '').toLowerCase().includes(query));
+    }
     if (feed) {
       feed.innerHTML = '';
-      posts.forEach(p => {
+      filteredLiPosts.forEach(p => {
         const item = document.createElement('div');
         item.className = 'p-3.5 rounded-lg border border-[#e4e4e7] bg-[#fcfcfd] space-y-2 hover:border-[#0a66c2] transition';
         item.innerHTML = `
@@ -2160,11 +2287,65 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
-    // 3. YouTube Video Cards Grid
+    // 3. Lifetime Uploads vs 1Y Output Chart
+    const ctxCatalog = document.getElementById('chart-yt-catalog');
+    if (ctxCatalog) {
+      const labels = Object.values(channels).map(c => c.title);
+      const totalVids = Object.values(channels).map(c => c.totalVideos || 0);
+      const recentVids = Object.values(channels).map(c => {
+        return videos.filter(v => v.channelTitle === c.title || v.handle === c.handle).length;
+      });
+
+      if (state.charts.ytCatalog) state.charts.ytCatalog.destroy();
+      state.charts.ytCatalog = new Chart(ctxCatalog, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Lifetime Uploads',
+              data: totalVids,
+              backgroundColor: '#a1a1aa',
+              borderRadius: 4
+            },
+            {
+              label: 'Last 1Y Output',
+              data: recentVids,
+              backgroundColor: '#ef4444',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: chartStyles.color, font: { size: 10 } } } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 9 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 4. YouTube Video Cards Grid with Filters
     const vContainer = document.getElementById('yt-videos-container');
+    const selectedChannel = state.ytSelectedChannel || 'all';
+    const query = (state.ytSearchQuery || '').toLowerCase();
+
+    let filteredYtVideos = videos;
+    if (selectedChannel !== 'all') {
+      filteredYtVideos = filteredYtVideos.filter(v => v.handle === selectedChannel);
+    }
+    if (query) {
+      filteredYtVideos = filteredYtVideos.filter(v => (v.title || '').toLowerCase().includes(query) || (v.channelTitle || '').toLowerCase().includes(query));
+    }
     if (vContainer) {
       vContainer.innerHTML = '';
-      videos.forEach(v => {
+      if (!filteredYtVideos.length) {
+        vContainer.innerHTML = '<div class="col-span-full py-8 text-center text-xs text-[#71717a]">No videos matching the selected filter in the 1-year window.</div>';
+      }
+      filteredYtVideos.forEach(v => {
         const card = document.createElement('div');
         card.className = 'panel-card p-3 space-y-2 flex flex-col justify-between hover:border-[#ef4444] transition';
         card.innerHTML = `
@@ -2389,6 +2570,44 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       state.selectedWindow = 'custom';
       applyFilters();
       renderAll();
+    });
+
+    // LinkedIn Organization Filters & Search Listeners
+    document.querySelectorAll('.li-org-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.li-org-filter').forEach(b => {
+          b.classList.remove('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
+          b.classList.add('bg-[#ffffff]', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
+        btn.classList.remove('bg-[#ffffff]', 'font-medium');
+        state.liSelectedOrg = btn.dataset.org;
+        renderLinkedInRadar();
+      });
+    });
+
+    document.getElementById('li-search')?.addEventListener('input', (e) => {
+      state.liSearchQuery = e.target.value;
+      renderLinkedInRadar();
+    });
+
+    // YouTube Channel Filters & Search Listeners
+    document.querySelectorAll('.yt-channel-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.yt-channel-filter').forEach(b => {
+          b.classList.remove('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
+          b.classList.add('bg-[#ffffff]', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
+        btn.classList.remove('bg-[#ffffff]', 'font-medium');
+        state.ytSelectedChannel = btn.dataset.channel;
+        renderYouTubeIntel();
+      });
+    });
+
+    document.getElementById('yt-search')?.addEventListener('input', (e) => {
+      state.ytSearchQuery = e.target.value;
+      renderYouTubeIntel();
     });
 
     document.querySelectorAll('.handle-pill').forEach(btn => {

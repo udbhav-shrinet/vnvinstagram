@@ -68,6 +68,12 @@
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
           <span>📋</span><span>Master Catalog</span>
         </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="audio">
+          <span>🎵</span><span>Audio Intelligence</span>
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="seo">
+          <span>🔍</span><span>SEO & Discoverability</span>
+        </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
           <span>📊</span><span>Executive Reports</span>
         </button>
@@ -576,6 +582,35 @@
             <p class="text-[11px] font-semibold text-[#71717a] uppercase">Mean Engagement</p>
             <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="report-mean-er">3.00%</h4>
             <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Healthy creator ratio</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Executive Analytics (Reports Charts) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Top Competitor Efficiency (Views / Reel)</h4>
+              <p class="text-xs text-[#71717a]">Average yield per video post by organization</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-reports-yield">PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-reports-yield"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Content Velocity by Quarter</h4>
+              <p class="text-xs text-[#71717a]">Historical quarterly output breakdown across accounts</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-reports-quarters">PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-reports-quarters"></canvas>
           </div>
         </div>
       </div>
@@ -1282,44 +1317,81 @@
         </p>
       </div>
 
-      <!-- LinkedIn KPI Summary Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <!-- LinkedIn Filter Toolbar -->
+      <div class="panel-card p-3 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f8fafc]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-[#71717a] uppercase">Filter Organization:</span>
+          <div class="flex flex-wrap items-center gap-1" id="li-filter-buttons">
+            <button class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#09090b] text-[#ffffff] li-org-filter active" data-org="all">All (7)</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#059669] hover:border-[#059669] li-org-filter" data-org="value-network-ventures">VNV</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#3b82f6] hover:border-[#3b82f6] li-org-filter" data-org="alt-carbon">Alt Carbon</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#8b5cf6] hover:border-[#8b5cf6] li-org-filter" data-org="varaha-carbontech">Varaha</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#f59e0b] hover:border-[#f59e0b] li-org-filter" data-org="boomitra">Boomitra</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#ec4899] hover:border-[#ec4899] li-org-filter" data-org="maticarbon">Mati</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#10b981] hover:border-[#10b981] li-org-filter" data-org="ecosecurities">EcoSecurities</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#06b6d4] hover:border-[#06b6d4] li-org-filter" data-org="south-pole-global">South Pole</button>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <input type="text" id="li-search" placeholder="Search LinkedIn announcements..." class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-2.5 py-1 text-xs focus:outline-none focus:border-[#0a66c2] w-56">
+        </div>
+      </div>
+
+      <!-- LinkedIn KPI Summary Grid (Dynamic Scorecards) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
         <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Tracked Posts (4M)</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Tracked Posts</p>
           <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-posts">32</h3>
-          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Across 7 entities</p>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">4-Month Scope</p>
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reactions</p>
-          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="li-kpi-reactions">3,680</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Organic professional engagement</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="li-kpi-reactions">3,910</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Professional engagement</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reposts / Shares</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="li-kpi-reposts">324</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">B2B amplification</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Comments</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-comments">178</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Executive discussions</p>
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Reactions / Post</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-avg-reactions">115</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">High-impact announcements</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-avg-reactions">122</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">High-impact reach</p>
         </div>
         <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Top Followed Entity</p>
-          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="li-kpi-top-followed">166,795</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole Global</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Talent Pool</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="li-kpi-employees">1,318</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Combined workforce</p>
         </div>
       </div>
 
       <!-- LinkedIn Comparative Visualizations -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="panel-card p-5">
-          <h4 class="text-sm font-semibold text-[#09090b] mb-1">LinkedIn Audience & Follower Benchmark</h4>
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">LinkedIn Follower Benchmark</h4>
           <p class="text-xs text-[#71717a] mb-3">Total followers per organization on LinkedIn</p>
           <div class="h-64">
             <canvas id="chart-li-followers"></canvas>
           </div>
         </div>
         <div class="panel-card p-5">
-          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Engagement Volume by Competitor (4 Months)</h4>
-          <p class="text-xs text-[#71717a] mb-3">Total reactions, comments and shares distribution</p>
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Engagement Volume by Competitor (4M)</h4>
+          <p class="text-xs text-[#71717a] mb-3">Reactions, comments and reposts distribution</p>
           <div class="h-64">
             <canvas id="chart-li-engagements"></canvas>
+          </div>
+        </div>
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Workforce / Team Size Comparison</h4>
+          <p class="text-xs text-[#71717a] mb-3">Reported employees across 7 carbon ventures</p>
+          <div class="h-64">
+            <canvas id="chart-li-workforce"></canvas>
           </div>
         </div>
       </div>
@@ -1353,44 +1425,79 @@
         </p>
       </div>
 
-      <!-- YouTube KPI Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-videos">8 Videos</h3>
-          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">Published in last 365d</p>
+      <!-- YouTube Filter Toolbar -->
+      <div class="panel-card p-3 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f8fafc]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-[#71717a] uppercase">Filter Channel:</span>
+          <div class="flex flex-wrap items-center gap-1" id="yt-filter-buttons">
+            <button class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#09090b] text-[#ffffff] yt-channel-filter active" data-channel="all">All Channels (5)</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#059669] hover:border-[#059669] yt-channel-filter" data-channel="valuenetworkventures">VNV</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#3b82f6] hover:border-[#3b82f6] yt-channel-filter" data-channel="altcarbon">Alt Carbon</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#ec4899] hover:border-[#ec4899] yt-channel-filter" data-channel="maticarbon">Mati</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#f59e0b] hover:border-[#f59e0b] yt-channel-filter" data-channel="boomitra">Boomitra</button>
+            <button class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#ffffff] border border-[#e4e4e7] text-[#06b6d4] hover:border-[#06b6d4] yt-channel-filter" data-channel="southpole">South Pole</button>
+          </div>
         </div>
-        <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total 1-Year Views</p>
-          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-kpi-views">1,910</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Verified YouTube views</p>
-        </div>
-        <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-avg">238</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach</p>
-        </div>
-        <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Subscribers Benchmark</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-top-subs">3,820</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole (#1)</p>
+        <div class="flex items-center space-x-2">
+          <input type="text" id="yt-search" placeholder="Search YouTube titles, keywords..." class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-2.5 py-1 text-xs focus:outline-none focus:border-[#ef4444] w-56">
         </div>
       </div>
 
-      <!-- YouTube Charts -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- YouTube KPI Grid (6 Dedicated Visual Scorecards) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-videos">8 Videos</h3>
+          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">365-day cadence</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total 1Y Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-kpi-views">1,910</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Verified view count</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-avg">239</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach yield</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Likes</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="yt-kpi-likes">114</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Audience feedback</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Duration</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-duration">38m</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Webinars & deep dives</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Network Reach</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="yt-kpi-top-subs">4,435</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Aggregate Subscribers</p>
+        </div>
+      </div>
+
+      <!-- YouTube Charts (3 Analytical Visualizations) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="panel-card p-5">
-          <h4 class="text-sm font-semibold text-[#09090b] mb-1">YouTube 1-Year Video Views by Channel</h4>
-          <p class="text-xs text-[#71717a] mb-3">Total viewership accrued on videos released in the past 12 months</p>
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">YouTube 1-Year Views by Channel</h4>
+          <p class="text-xs text-[#71717a] mb-3">Viewership on videos uploaded in past 12 months</p>
           <div class="h-64">
             <canvas id="chart-yt-views"></canvas>
           </div>
         </div>
         <div class="panel-card p-5">
-          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Channel Subscriber & Video Catalog Benchmark</h4>
-          <p class="text-xs text-[#71717a] mb-3">Subscribers vs lifetime video uploads</p>
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Subscriber Benchmark</h4>
+          <p class="text-xs text-[#71717a] mb-3">Current subscriber audience share</p>
           <div class="h-64">
             <canvas id="chart-yt-subs"></canvas>
+          </div>
+        </div>
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Lifetime Uploads vs 1Y Output</h4>
+          <p class="text-xs text-[#71717a] mb-3">Catalog depth vs recent publishing rate</p>
+          <div class="h-64">
+            <canvas id="chart-yt-catalog"></canvas>
           </div>
         </div>
       </div>
@@ -1462,6 +1569,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4.2"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
