@@ -48,28 +48,22 @@
         </div>
       </div>
 
-      <!-- Navigation Views Tabs -->
+      <!-- Navigation Views Tabs (3 Main Platform Tabs + Deep Sub-views) -->
       <nav class="flex items-center space-x-1 bg-[#f4f4f5] p-1 rounded-lg border border-[#e4e4e7]">
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-semibold text-[#ffffff] bg-[#09090b] transition shadow-sm" data-view="dashboard">
-          Visuals
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-semibold text-[#ffffff] bg-[#09090b] transition shadow-sm flex items-center space-x-1.5" data-view="dashboard">
+          <span>📸</span><span>Instagram Benchmark</span>
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="leaderboards">
-          Leaderboards
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition flex items-center space-x-1.5" data-view="linkedin">
+          <span>💼</span><span>LinkedIn Radar (4M)</span>
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
-          Master Table
-        </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
-          Reports
-        </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="audio">
-          Audio & Music
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition flex items-center space-x-1.5" data-view="youtube">
+          <span>🎥</span><span>YouTube Intel (1Y)</span>
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="trends">
-          Trend Radar
+          <span>⚡</span><span>Competitor Trends</span>
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="seo">
-          SEO & Search
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
+          <span>📋</span><span>Master Catalog</span>
         </button>
       </nav>
 
@@ -102,19 +96,20 @@
             <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="custom">Custom</button>
           </div>
 
-          <!-- Custom Date Range Picker -->
-          <div id="custom-date-container" class="hidden flex items-center space-x-1.5 bg-[#ffffff] border border-[#e4e4e7] rounded px-2 py-0.5 shadow-sm text-xs">
-            <span class="text-[#71717a] text-[11px] font-medium">From:</span>
-            <input type="date" id="custom-date-start" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
-            <span class="text-[#71717a] text-[11px] font-medium">To:</span>
-            <input type="date" id="custom-date-end" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
-            <button id="btn-apply-custom-date" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:opacity-90 transition">Apply</button>
+          <!-- Handle / Competitor Filter Pills (User Requirement: keep filter for handles as well) -->
+          <div class="flex items-center space-x-1 ml-2 bg-[#ffffff] border border-[#e4e4e7] p-0.5 rounded shadow-sm" id="handle-filter-bar">
+            <button class="filter-pill active handle-pill text-[11px] py-0.5 px-2 font-semibold" data-handle="all">All Handles</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="valuenetworkventures" style="color: #059669;">● VNV</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="altcarbonindia" style="color: #3b82f6;">● Alt Carbon</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="varaha.earth" style="color: #8b5cf6;">● Varaha</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="boomitrahq" style="color: #f59e0b;">● Boomitra</button>
+            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="southpoleglobal" style="color: #06b6d4;">● South Pole</button>
           </div>
 
           <!-- Format Pills -->
           <div class="flex items-center space-x-1 ml-2">
             <button class="filter-pill active format-pill text-[11px] py-0.5 px-2.5" data-format="all">All Formats</button>
-            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="reel">Reels</button>
+            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="reel">Reels (With Views)</button>
             <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="image">Photos</button>
           </div>
 
@@ -209,23 +204,21 @@
         </div>
       </div>
       
-      <!-- Primary Charts Row (Timeline & Format) -->
+      <!-- Primary Charts Row (Competitive Timeline & Market Share) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         
-        <!-- Viewership Timeline with Daily / Cumulative Toggle -->
+        <!-- Viewership Timeline with Competitor Breakdown Lines -->
         <div class="panel-card p-5">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h4 class="text-sm font-semibold text-[#09090b]">Timeline Viewership Velocity</h4>
-              <p class="text-xs text-[#71717a]">Views accumulation and content output with explicit data points</p>
+              <h4 class="text-sm font-semibold text-[#09090b]">Timeline Viewership Velocity (Competitor Breakdown)</h4>
+              <p class="text-xs text-[#71717a]">Multi-line comparative views accumulation across competitors (oldest to newest)</p>
             </div>
             <div class="flex items-center space-x-1.5">
-              <!-- CUMULATIVE TOGGLE BUTTON (User requirement!) -->
               <button id="btn-toggle-cumulative" class="text-[10px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] font-semibold border border-[#e4e4e7] hover:bg-[#e4e4e7] transition">
                 Mode: Daily
               </button>
               <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-timeline">Save PNG</button>
-              <button class="btn-csv-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-type="timeline">Export CSV</button>
             </div>
           </div>
           <div class="h-64">
@@ -233,12 +226,12 @@
           </div>
         </div>
 
-        <!-- Format Efficiency -->
+        <!-- Market Share (Share of Voice Donut / Pie Chart) -->
         <div class="panel-card p-5">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h4 class="text-sm font-semibold text-[#09090b]">Format Distribution & Performance</h4>
-              <p class="text-xs text-[#71717a]">Reels vs Photos count & view yields</p>
+              <h4 class="text-sm font-semibold text-[#09090b]">Market Share (Share of Voice)</h4>
+              <p class="text-xs text-[#71717a]">Sector distribution of Reels Viewership & Engagement</p>
             </div>
             <div class="flex items-center space-x-1.5">
               <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-formats">Save PNG</button>
@@ -809,19 +802,48 @@
     <!-- VIEW 6: GOOGLE TIMESFM SEARCH & HASHTAG TREND VELOCITY -->
     <section id="view-trends" class="space-y-6 hidden">
       
-      <!-- AI TimesFM Predictive Advisor Header -->
-      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+      <!-- Competitor Line Chart & Market Share Header -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#7c3aed] bg-[#ffffff]">
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
-            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI TimesFM Velocity & Content Timing Advisor</h4>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#7c3aed]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">Multi-Competitor Trend Velocity & Sector Market Share</h4>
           </div>
-          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="trends">
-            Synthesize Insights
-          </button>
+          <span class="text-[11px] font-semibold text-[#7c3aed] bg-[#f5f3ff] px-2.5 py-0.5 rounded border border-[#ddd6fe]">Multi-Brand Comparative Suite</span>
         </div>
-        <div id="ai-box-trends" class="text-xs text-[#52525b] leading-relaxed pt-1">
-          Click "Synthesize Insights" to run Google TimesFM foundation model diagnostics on peaking vs burning search volumes and determine optimal 48-hour release windows.
+        <p class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Comparative trajectories showing distinct color-coded curves for each organization and overall sector market share.
+        </p>
+      </div>
+
+      <!-- Competitor Trends Row: Multi-Line Chart & Market Share Pie -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Multi-Line Breakdown by Handle -->
+        <div class="panel-card p-5 space-y-2">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Competitor Viewership Trends (Colored Lines per Handle)</h4>
+              <p class="text-xs text-[#71717a]">Time flows oldest to newest with distinct brand colors</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-competitor-lines">PNG</button>
+          </div>
+          <div class="h-72">
+            <canvas id="chart-competitor-lines"></canvas>
+          </div>
+        </div>
+
+        <!-- Market Share Pie / Donut Chart -->
+        <div class="panel-card p-5 space-y-2">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Sector Market Share (% Total Views)</h4>
+              <p class="text-xs text-[#71717a]">Reels viewership distribution across tracked entities</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-competitor-marketshare">PNG</button>
+          </div>
+          <div class="h-72">
+            <canvas id="chart-competitor-marketshare"></canvas>
+          </div>
         </div>
       </div>
 
@@ -1227,6 +1249,148 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- VIEW: LINKEDIN INDUSTRY RADAR (4 MONTHS) -->
+    <section id="view-linkedin" class="space-y-6 hidden">
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#0a66c2] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-[#0a66c2]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">LinkedIn Sector Intelligence — Last 4 Months (Aug 14 – Dec 14, 2026)</h4>
+          </div>
+          <span class="text-[11px] font-semibold text-[#0a66c2] bg-[#f0f7ff] px-2.5 py-0.5 rounded border border-[#bfdbfe]">7 Tracked Carbon Developers</span>
+        </div>
+        <p class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Live corporate announcements, sovereign Article 6 bilateral accords, Microsoft CDR offtakes, and executive movements across VNV and peer organizations.
+        </p>
+      </div>
+
+      <!-- LinkedIn KPI Summary Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Tracked Posts (4M)</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-posts">32</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Across 7 entities</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reactions</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="li-kpi-reactions">3,680</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Organic professional engagement</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Reactions / Post</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-kpi-avg-reactions">115</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">High-impact announcements</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Top Followed Entity</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font">166,795</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole Global</p>
+        </div>
+      </div>
+
+      <!-- LinkedIn Comparative Visualizations -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">LinkedIn Audience & Follower Benchmark</h4>
+          <p class="text-xs text-[#71717a] mb-3">Total followers per organization on LinkedIn</p>
+          <div class="h-64">
+            <canvas id="chart-li-followers"></canvas>
+          </div>
+        </div>
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Engagement Volume by Competitor (4 Months)</h4>
+          <p class="text-xs text-[#71717a] mb-3">Total reactions, comments and shares distribution</p>
+          <div class="h-64">
+            <canvas id="chart-li-engagements"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- LinkedIn Master Post Feed -->
+      <div class="panel-card p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-3">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">LinkedIn Verified Corporate Announcements (Last 4 Months)</h4>
+            <p class="text-xs text-[#71717a]">Full text, dates, reactions, comments, and authentic post links</p>
+          </div>
+        </div>
+        <div class="space-y-3" id="li-posts-container">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: YOUTUBE CONTENT INTELLIGENCE (1 YEAR) -->
+    <section id="view-youtube" class="space-y-6 hidden">
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#ef4444] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">YouTube Content Intelligence — Last 1 Year (Dec 14, 2025 – Dec 14, 2026)</h4>
+          </div>
+          <span class="text-[11px] font-semibold text-[#ef4444] bg-[#fef2f2] px-2.5 py-0.5 rounded border border-[#fecaca]">YouTube Data API v3 Ingested</span>
+        </div>
+        <p class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Video view velocity, duration, and audience retention for Alt Carbon, Mati Carbon, and South Pole uploads over the past 365 days.
+        </p>
+      </div>
+
+      <!-- YouTube KPI Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-count">8 Videos</h3>
+          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">Published in last 365d</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total 1-Year Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-kpi-views">1,910</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Verified YouTube views</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-kpi-avg-views">238</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Subscribers Benchmark</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font">3,820</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole (#1)</p>
+        </div>
+      </div>
+
+      <!-- YouTube Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">YouTube 1-Year Video Views by Channel</h4>
+          <p class="text-xs text-[#71717a] mb-3">Total viewership accrued on videos released in the past 12 months</p>
+          <div class="h-64">
+            <canvas id="chart-yt-views"></canvas>
+          </div>
+        </div>
+        <div class="panel-card p-5">
+          <h4 class="text-sm font-semibold text-[#09090b] mb-1">Channel Subscriber & Video Catalog Benchmark</h4>
+          <p class="text-xs text-[#71717a] mb-3">Subscribers vs lifetime video uploads</p>
+          <div class="h-64">
+            <canvas id="chart-yt-subs"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Video Catalog Table -->
+      <div class="panel-card p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-3">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">YouTube Uploads in Past 1 Year</h4>
+            <p class="text-xs text-[#71717a]">Thumbnail, release date (IST), duration, exact view count, and direct link</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="yt-videos-container">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
     </section>
 
   </main>

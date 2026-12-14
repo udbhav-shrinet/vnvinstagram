@@ -10,8 +10,12 @@
   const state = {
     allPosts: [],
     filteredPosts: [],
+    accounts: {},
+    linkedinData: null,
+    youtubeData: null,
     trends: [],
     selectedWindow: 'all',
+    selectedHandle: 'all',
     customStartDate: null,
     customEndDate: null,
     selectedFormat: 'all',
@@ -29,6 +33,7 @@
     charts: {},
     segmentation: { tier1: [], tier2: [], tier3: [] }
   };
+  window.__vnv_state = state;
 
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -50,45 +55,66 @@
 
   async function loadData() {
     try {
-      const [instaRes, trendsRes] = await Promise.all([
+      const [instaRes, trendsRes, liRes, ytRes] = await Promise.all([
         fetch('./data/instagram.json'),
-        fetch('./data/trends.json').catch(() => ({ ok: false }))
+        fetch('./data/trends.json').catch(() => ({ ok: false })),
+        fetch('./data/linkedin.json').catch(() => ({ ok: false })),
+        fetch('./data/youtube.json').catch(() => ({ ok: false }))
       ]);
 
       if (instaRes.ok) {
         const instaData = await instaRes.json();
-        const vnvAcc = instaData.accounts?.valuenetworkventures || Object.values(instaData.accounts || {})[0] || {};
-        state.allPosts = (vnvAcc.posts || []).map(p => {
-          let ts = p.timestamp;
-          if (!ts && p.publishedAt) ts = new Date(p.publishedAt).getTime();
-          if (typeof ts === 'string') ts = parseInt(ts, 10);
-          if (ts && ts < 10000000000) ts = ts * 1000;
-          if (!ts || isNaN(ts)) ts = Date.now();
+        state.accounts = instaData.accounts || {};
+        
+        // Ingest ALL posts across all tracked competitor accounts
+        const combined = [];
+        Object.entries(state.accounts).forEach(([h, acc]) => {
+          (acc.posts || []).forEach(p => {
+            let ts = p.timestamp;
+            if (!ts && p.publishedAt) ts = new Date(p.publishedAt).getTime();
+            if (typeof ts === 'string') ts = parseInt(ts, 10);
+            if (ts && ts < 10000000000) ts = ts * 1000;
+            if (!ts || isNaN(ts)) ts = Date.now();
 
-          const dt = new Date(ts);
-          // Format with Asia/Kolkata (IST)
-          const istDateStr = dt.toLocaleDateString('en-US', {
-            timeZone: 'Asia/Kolkata',
-            month: 'short',
-            day: '2-digit',
-            year: 'numeric'
-          });
-          const istTimeStr = dt.toLocaleTimeString('en-US', {
-            timeZone: 'Asia/Kolkata',
-            hour: '2-digit',
-            minute: '2-digit'
-          });
+            const dt = new Date(ts);
+            // Format with Asia/Kolkata (IST)
+            const istDateStr = dt.toLocaleDateString('en-US', {
+              timeZone: 'Asia/Kolkata',
+              month: 'short',
+              day: '2-digit',
+              year: 'numeric'
+            });
+            const istTimeStr = dt.toLocaleTimeString('en-US', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
 
-          return {
-            ...p,
-            timestamp: ts,
-            publishedAt: p.publishedAt || dt.toISOString(),
-            dateStr: istDateStr,
-            timeStr: istTimeStr,
-            handle: 'valuenetworkventures',
-            author: vnvAcc.profile?.full_name || 'VNV • Value Network Ventures'
-          };
+            combined.push({
+              ...p,
+              handle: h,
+              brandName: p.brandName || acc.profile?.name || h,
+              color: p.color || acc.profile?.color || '#059669',
+              timestamp: ts,
+              publishedAt: p.publishedAt || dt.toISOString(),
+              dateStr: istDateStr,
+              timeStr: istTimeStr,
+              author: acc.profile?.name || h,
+              mediaType: p.isReel ? 'reel' : 'image',
+              // CRITICAL USER INVARIANT: Views only for reels!
+              views: p.isReel ? p.views : null
+            });
+          });
         });
+        state.allPosts = combined;
+      }
+
+      if (liRes.ok && typeof liRes.json === 'function') {
+        state.linkedinData = await liRes.json();
+      }
+
+      if (ytRes.ok && typeof ytRes.json === 'function') {
+        state.youtubeData = await ytRes.json();
       }
 
       if (trendsRes.ok && typeof trendsRes.json === 'function') {
@@ -98,7 +124,13 @@
       }
 
       applyFilters();
-      renderAll();
+      console.log('[vnv] Data loaded! allPosts:', state.allPosts.length, 'filteredPosts:', state.filteredPosts.length);
+      try {
+        renderAll();
+      } catch(err) {
+        console.error('[vnv] renderAll threw:', err);
+        window.__render_error = { message: err.message, stack: err.stack };
+      }
     } catch (e) {
       console.error('[vnv-instagram] Failed loading data:', e);
     }
@@ -141,6 +173,10 @@
         const cutoff = now - (days * 86400 * 1000);
         posts = posts.filter(p => (p.timestamp || 0) >= cutoff);
       }
+    }
+
+    if (state.selectedHandle && state.selectedHandle !== 'all') {
+      posts = posts.filter(p => p.handle === state.selectedHandle);
     }
 
     if (state.selectedFormat !== 'all') {
@@ -193,25 +229,25 @@
       return;
     }
 
-    const views = posts.map(p => p.views || 0);
-    const meanViews = views.reduce((s, v) => s + v, 0) / views.length;
-    const variance = views.reduce((s, v) => s + Math.pow(v - meanViews, 2), 0) / Math.max(1, views.length - 1);
+    const validViews = posts.filter(p => p.views !== null && p.views !== undefined).map(p => p.views);
+    const meanViews = validViews.length ? (validViews.reduce((s, v) => s + v, 0) / validViews.length) : 0;
+    const variance = validViews.length > 1 ? (validViews.reduce((s, v) => s + Math.pow(v - meanViews, 2), 0) / (validViews.length - 1)) : 0;
     const sigma = Math.sqrt(variance);
 
     const erList = posts.map(p => p.engagementRate || 0);
-    const meanER = erList.reduce((s, v) => s + v, 0) / erList.length;
+    const meanER = erList.length ? (erList.reduce((s, v) => s + v, 0) / erList.length) : 0;
 
-    const densities = posts.map(p => ((p.likes + p.comments) / (p.views || 1)));
-    const meanDensity = densities.reduce((s, v) => s + v, 0) / densities.length;
+    const densities = posts.map(p => ((p.likes + p.comments) / Math.max(1, p.views || p.likes || 1)));
+    const meanDensity = densities.length ? (densities.reduce((s, v) => s + v, 0) / densities.length) : 0;
 
     const tier1 = posts.filter(p => (p.views || 0) > (meanViews + sigma));
-    const tier3 = posts.filter(p => (p.views || 0) <= meanViews && ((p.engagementRate || 0) >= meanER || ((p.likes + p.comments) / (p.views || 1)) >= meanDensity));
+    const tier3 = posts.filter(p => (p.views || 0) <= meanViews && ((p.engagementRate || 0) >= meanER || (((p.likes + p.comments) / Math.max(1, p.views || p.likes || 1)) >= meanDensity)));
     const tier2 = posts.filter(p => !tier1.includes(p) && !tier3.includes(p));
 
     state.segmentation = {
-      tier1: tier1.sort((a, b) => b.views - a.views),
-      tier2: tier2.sort((a, b) => b.views - a.views),
-      tier3: tier3.sort((a, b) => b.engagementRate - a.engagementRate)
+      tier1: tier1.sort((a, b) => (b.views || 0) - (a.views || 0)),
+      tier2: tier2.sort((a, b) => (b.views || 0) - (a.views || 0)),
+      tier3: tier3.sort((a, b) => (b.engagementRate || 0) - (a.engagementRate || 0))
     };
   }
 
@@ -219,16 +255,16 @@
     const currentScope = state.filteredPosts;
     const totalPosts = currentScope.length || 1;
 
-    const totalViews = currentScope.reduce((s, p) => s + (p.views || 0), 0);
-    const avgViews = Math.round(totalViews / totalPosts);
+    const reelsCount = currentScope.filter(p => (p.mediaType || '').toLowerCase() === 'reel').length;
+    const photosCount = currentScope.length - reelsCount;
+    const reelsRatio = Math.round((reelsCount / totalPosts) * 100);
+
+    const totalViews = currentScope.reduce((s, p) => s + (p.isReel ? (p.views || 0) : 0), 0);
+    const avgViews = reelsCount ? Math.round(totalViews / reelsCount) : 0;
     const avgER = (currentScope.reduce((s, p) => s + (p.engagementRate || 0), 0) / totalPosts).toFixed(2);
 
     const erSorted = currentScope.map(p => p.engagementRate || 0).sort((a, b) => a - b);
     const medianER = erSorted.length ? erSorted[Math.floor(erSorted.length / 2)].toFixed(2) : '0.00';
-
-    const reelsCount = currentScope.filter(p => (p.mediaType || '').toLowerCase() === 'reel').length;
-    const photosCount = currentScope.length - reelsCount;
-    const reelsRatio = Math.round((reelsCount / totalPosts) * 100);
 
     const sortedTime = [...currentScope].sort((a, b) => a.timestamp - b.timestamp);
     const spanDays = sortedTime.length > 1
@@ -517,33 +553,52 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
-    // 2. Format Efficiency
+    // 2. Market Share (Share of Voice Donut / Pie Chart)
     const ctxFormats = document.getElementById('chart-formats');
     if (ctxFormats) {
-      const reels = posts.filter(p => (p.mediaType || '').toLowerCase() === 'reel');
-      const photos = posts.filter(p => (p.mediaType || '').toLowerCase() !== 'reel');
-      const rViews = reels.length ? Math.round(reels.reduce((s, p) => s + (p.views || 0), 0) / reels.length) : 0;
-      const pViews = photos.length ? Math.round(photos.reduce((s, p) => s + (p.views || 0), 0) / photos.length) : 0;
+      // Calculate Share of Voice across tracked competitors
+      const compViews = {};
+      const compColors = {};
+      posts.forEach(p => {
+        const brand = p.brandName || p.handle || 'Unknown';
+        compViews[brand] = (compViews[brand] || 0) + (p.isReel ? (p.views || 0) : (p.likes || 0));
+        if (!compColors[brand]) compColors[brand] = p.color || '#059669';
+      });
+
+      const labels = Object.keys(compViews);
+      const dataValues = labels.map(l => compViews[l]);
+      const bgColors = labels.map(l => compColors[l]);
 
       if (state.charts.formats) state.charts.formats.destroy();
       state.charts.formats = new Chart(ctxFormats, {
-        type: 'bar',
+        type: 'doughnut',
         data: {
-          labels: [`Reels (${reels.length})`, `Photos (${photos.length})`],
+          labels: labels,
           datasets: [{
-            label: 'Avg Views',
-            data: [rViews, pViews],
-            backgroundColor: ['#7c3aed', '#71717a'],
-            borderRadius: 4
+            data: dataValues,
+            backgroundColor: bgColors,
+            borderColor: '#ffffff',
+            borderWidth: 2
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: chartStyles.color }, grid: chartStyles.grid },
-            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { color: chartStyles.color, font: { size: 10 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const val = ctx.raw || 0;
+                  const total = dataValues.reduce((a, b) => a + b, 0) || 1;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${ctx.label}: ${formatNum(val)} (${pct}%)`;
+                }
+              }
+            }
           }
         }
       });
@@ -1036,19 +1091,25 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       const audioText = p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 22) || 'Original');
       const rowThumb = `https://instagram.com/p/${p.shortcode}/media/?size=m`;
 
+      const viewsDisplay = p.isReel ? formatNum(p.views) : '<span class="text-[#a1a1aa] font-normal">—</span>';
+      const handleBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="color: ${p.color}; background-color: ${p.color}15;">@${escapeHtml(p.handle)}</span>`;
+
       tr.innerHTML = `
         <td class="py-2 px-3 w-12">
           <div class="w-9 h-9 rounded bg-[#f4f4f5] overflow-hidden border border-[#e4e4e7] flex items-center justify-center">
             <img src="${rowThumb}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://instagram.com/p/${p.shortcode}/media/?size=m';" alt="" class="w-full h-full object-cover">
           </div>
         </td>
-        <td class="py-2.5 px-3 text-[#09090b] truncate max-w-sm font-medium">${escapeHtml(title)}</td>
+        <td class="py-2.5 px-3 text-[#09090b] truncate max-w-sm font-medium">
+          <div class="flex items-center space-x-1.5 mb-0.5">${handleBadge}</div>
+          <div class="truncate">${escapeHtml(title)}</div>
+        </td>
         <td class="py-2.5 px-3 text-[#71717a] whitespace-nowrap">${escapeHtml(p.dateStr || '')} ${p.timeStr || ''}</td>
         <td class="py-2.5 px-3">
-          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${p.mediaType === 'reel' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${p.mediaType || 'reel'}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${p.mediaType === 'reel' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${p.mediaType === 'reel' ? 'Reel' : 'Photo'}</span>
         </td>
         <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(audioText)}</td>
-        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${formatNum(p.views)}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${viewsDisplay}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.likes)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.comments)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.shares)}</td>
@@ -1126,9 +1187,122 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     }
   }
 
+  function renderCompetitorTrends() {
+    const posts = [...state.allPosts].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    
+    // 1. Multi-line Competitor Velocity
+    const ctxLines = document.getElementById('chart-competitor-lines');
+    if (ctxLines) {
+      // Group posts by handle and date
+      const handleGroups = {};
+      const allDatesSet = new Set();
+      
+      posts.forEach(p => {
+        const h = p.handle || 'valuenetworkventures';
+        const brand = p.brandName || h;
+        const color = p.color || '#059669';
+        const dt = p.dateStr;
+        allDatesSet.add(dt);
+
+        if (!handleGroups[h]) {
+          handleGroups[h] = { name: brand, color: color, dateMap: {} };
+        }
+        // Views for reels only
+        const v = p.isReel ? (p.views || 0) : 0;
+        handleGroups[h].dateMap[dt] = (handleGroups[h].dateMap[dt] || 0) + v;
+      });
+
+      // Sort dates chronologically (oldest to newest)
+      const sortedDates = Array.from(allDatesSet).slice(-20);
+
+      const datasets = Object.values(handleGroups).map(g => {
+        let run = 0;
+        const data = sortedDates.map(d => {
+          run += (g.dateMap[d] || 0);
+          return run;
+        });
+
+        return {
+          label: g.name,
+          data: data,
+          borderColor: g.color,
+          backgroundColor: g.color + '15',
+          borderWidth: 2,
+          pointRadius: 3,
+          tension: 0.3,
+          fill: false
+        };
+      });
+
+      if (state.charts.competitorLines) state.charts.competitorLines.destroy();
+      state.charts.competitorLines = new Chart(ctxLines, {
+        type: 'line',
+        data: { labels: sortedDates, datasets: datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: chartStyles.color, font: { size: 10 } } }
+          },
+          scales: {
+            x: { ticks: { color: chartStyles.color, maxRotation: 45, font: { size: 9 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 2. Sector Market Share Pie Chart
+    const ctxPie = document.getElementById('chart-competitor-marketshare');
+    if (ctxPie) {
+      const shareMap = {};
+      const colorMap = {};
+      posts.forEach(p => {
+        const b = p.brandName || p.handle;
+        shareMap[b] = (shareMap[b] || 0) + (p.isReel ? (p.views || 0) : 0);
+        if (!colorMap[b]) colorMap[b] = p.color || '#059669';
+      });
+
+      const labels = Object.keys(shareMap);
+      const data = labels.map(l => shareMap[l]);
+      const colors = labels.map(l => colorMap[l]);
+
+      if (state.charts.competitorMarketshare) state.charts.competitorMarketshare.destroy();
+      state.charts.competitorMarketshare = new Chart(ctxPie, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: colors,
+            borderColor: '#ffffff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { color: chartStyles.color, font: { size: 10 } } },
+            tooltip: {
+              callbacks: {
+                label: function(c) {
+                  const val = c.raw || 0;
+                  const total = data.reduce((x, y) => x + y, 0) || 1;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${c.label}: ${formatNum(val)} views (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
   // Trend Radar View with High-QC Creative Synapse Bridge
-  // Trend Radar View — Exclusively Dedicated to Google TimesFM Search & Hashtag Trend Velocity
   function renderTrendRadar() {
+    renderCompetitorTrends();
     renderTimesFMVelocity();
   }
 
@@ -1716,10 +1890,217 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     }
   }
 
+  function renderLinkedInRadar() {
+    if (!state.linkedinData) return;
+    const { companies, posts } = state.linkedinData;
+    
+    // 1. Follower Chart
+    const ctxFollowers = document.getElementById('chart-li-followers');
+    if (ctxFollowers) {
+      const labels = Object.values(companies).map(c => c.name);
+      const data = Object.values(companies).map(c => c.followers);
+      const colors = Object.values(companies).map(c => c.color);
+
+      if (state.charts.liFollowers) state.charts.liFollowers.destroy();
+      state.charts.liFollowers = new Chart(ctxFollowers, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'LinkedIn Followers',
+            data: data,
+            backgroundColor: colors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 10 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 2. Engagement Distribution
+    const ctxEngage = document.getElementById('chart-li-engagements');
+    if (ctxEngage) {
+      const engMap = {};
+      const colorMap = {};
+      posts.forEach(p => {
+        engMap[p.company] = (engMap[p.company] || 0) + p.totalEngagements;
+        if (!colorMap[p.company]) colorMap[p.company] = p.color;
+      });
+
+      const labels = Object.keys(engMap);
+      const data = labels.map(l => engMap[l]);
+      const colors = labels.map(l => colorMap[l]);
+
+      if (state.charts.liEngage) state.charts.liEngage.destroy();
+      state.charts.liEngage = new Chart(ctxEngage, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: colors,
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { color: chartStyles.color, font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // 3. Render Post Feed
+    const feed = document.getElementById('li-posts-container');
+    if (feed) {
+      feed.innerHTML = '';
+      posts.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-lg border border-[#e4e4e7] bg-[#fcfcfd] space-y-2 hover:border-[#0a66c2] transition';
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${p.color};"></span>
+              <span class="font-bold text-xs text-[#09090b]">${escapeHtml(p.company)}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]">${escapeHtml(p.type)}</span>
+            </div>
+            <span class="text-[11px] text-[#71717a] mono-font">${p.dateStr}</span>
+          </div>
+          <p class="text-xs text-[#27272a] leading-relaxed">${escapeHtml(p.text)}</p>
+          <div class="flex items-center justify-between pt-1 border-t border-[#f4f4f5] text-[11px]">
+            <div class="flex items-center space-x-3 text-[#52525b]">
+              <span>👍 <b>${p.reactions}</b> reactions</span>
+              <span>💬 <b>${p.comments}</b> comments</span>
+              <span>🔁 <b>${p.reposts}</b> reposts</span>
+            </div>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0a66c2] hover:underline flex items-center space-x-1">
+              <span>View on LinkedIn</span><span>↗</span>
+            </a>
+          </div>
+        `;
+        feed.appendChild(item);
+      });
+    }
+  }
+
+  function renderYouTubeIntel() {
+    if (!state.youtubeData) return;
+    const { channels, videos } = state.youtubeData;
+
+    // 1. YouTube Views Chart
+    const ctxViews = document.getElementById('chart-yt-views');
+    if (ctxViews) {
+      const viewsMap = {};
+      const colorMap = {};
+      videos.forEach(v => {
+        viewsMap[v.channelTitle] = (viewsMap[v.channelTitle] || 0) + v.views;
+        if (!colorMap[v.channelTitle]) colorMap[v.channelTitle] = v.color;
+      });
+
+      const labels = Object.keys(viewsMap);
+      const data = labels.map(l => viewsMap[l]);
+      const colors = labels.map(l => colorMap[l]);
+
+      if (state.charts.ytViews) state.charts.ytViews.destroy();
+      state.charts.ytViews = new Chart(ctxViews, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '1-Year Views',
+            data: data,
+            backgroundColor: colors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 10 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 2. YouTube Subs Chart
+    const ctxSubs = document.getElementById('chart-yt-subs');
+    if (ctxSubs) {
+      const labels = Object.values(channels).map(c => c.title);
+      const subs = Object.values(channels).map(c => c.subscribers);
+      const colors = Object.values(channels).map(c => c.color);
+
+      if (state.charts.ytSubs) state.charts.ytSubs.destroy();
+      state.charts.ytSubs = new Chart(ctxSubs, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: subs,
+            backgroundColor: colors,
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { color: chartStyles.color, font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // 3. YouTube Video Cards Grid
+    const vContainer = document.getElementById('yt-videos-container');
+    if (vContainer) {
+      vContainer.innerHTML = '';
+      videos.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'panel-card p-3 space-y-2 flex flex-col justify-between hover:border-[#ef4444] transition';
+        card.innerHTML = `
+          <div>
+            <div class="relative w-full aspect-video rounded overflow-hidden bg-black mb-2">
+              <img src="${v.thumbnail}" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-white mono-font">${v.durationFormatted}</span>
+            </div>
+            <div class="flex items-center space-x-1.5 text-[10px] mb-1">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${v.color};"></span>
+              <span class="font-bold text-[#09090b]">${escapeHtml(v.channelTitle)}</span>
+              <span class="text-[#71717a]">· ${v.dateStr}</span>
+            </div>
+            <h5 class="text-xs font-semibold text-[#09090b] line-clamp-2 leading-snug">${escapeHtml(v.title)}</h5>
+          </div>
+          <div class="pt-2 border-t border-[#f4f4f5] flex items-center justify-between text-[11px]">
+            <span class="text-[#ef4444] font-bold mono-font">👁 ${formatNum(v.views)} views</span>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#09090b] hover:text-[#ef4444]">Watch ↗</a>
+          </div>
+        `;
+        vContainer.appendChild(card);
+      });
+    }
+  }
+
   // Master Render
   function renderAll() {
     renderKPIsAndWordCloud();
     if (state.currentView === 'dashboard') renderCharts();
+    if (state.currentView === 'linkedin') renderLinkedInRadar();
+    if (state.currentView === 'youtube') renderYouTubeIntel();
     if (state.currentView === 'leaderboards') renderLeaderboards();
     if (state.currentView === 'table') renderMasterTable();
     if (state.currentView === 'reports') renderReports();
@@ -1741,7 +2122,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       }
     });
 
-    ['dashboard', 'leaderboards', 'table', 'reports', 'audio', 'trends', 'seo'].forEach(v => {
+    ['dashboard', 'linkedin', 'youtube', 'leaderboards', 'table', 'reports', 'audio', 'trends', 'seo'].forEach(v => {
       const el = document.getElementById(`view-${v}`);
       if (el) {
         if (v === viewName) el.classList.remove('hidden');
@@ -1900,6 +2281,16 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
+    document.querySelectorAll('.handle-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.handle-pill').forEach(b => b.classList.remove('active', 'font-semibold'));
+        btn.classList.add('active', 'font-semibold');
+        state.selectedHandle = btn.dataset.handle;
+        applyFilters();
+        renderAll();
+      });
+    });
+
     document.querySelectorAll('.format-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.format-pill').forEach(b => b.classList.remove('active'));
@@ -2027,9 +2418,14 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     document.getElementById('btn-export-json')?.addEventListener('click', exportGlobalJSON);
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', () => {
+      setupListeners();
+      loadData();
+    });
+  } else {
     setupListeners();
     loadData();
-  });
+  }
 
 })();
