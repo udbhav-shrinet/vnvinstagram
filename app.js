@@ -56,10 +56,10 @@
   async function loadData() {
     try {
       const [instaRes, trendsRes, liRes, ytRes] = await Promise.all([
-        fetch('./data/instagram.json'),
-        fetch('./data/trends.json').catch(() => ({ ok: false })),
-        fetch('./data/linkedin.json').catch(() => ({ ok: false })),
-        fetch('./data/youtube.json').catch(() => ({ ok: false }))
+        fetch('./data/instagram.json?v=4.2'),
+        fetch('./data/trends.json?v=4.2').catch(() => ({ ok: false })),
+        fetch('./data/linkedin.json?v=4.2').catch(() => ({ ok: false })),
+        fetch('./data/youtube.json?v=4.2').catch(() => ({ ok: false }))
       ]);
 
       if (instaRes.ok) {
@@ -1062,16 +1062,27 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
       const title = (p.title || p.caption || `Post /${p.shortcode}`).replace(/\n/g, ' ').slice(0, 48);
       const audioText = p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 20) || 'Original');
+      const rowThumb = `https://instagram.com/p/${p.shortcode}/media/?size=m`;
+      const handleBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="color: ${p.color}; background-color: ${p.color}15;">@${escapeHtml(p.handle)}</span>`;
+      const viewsDisplay = p.isReel ? formatNum(p.views) : '0';
 
       tr.innerHTML = `
         <td class="py-2.5 px-3 font-bold text-[#09090b]">#${idx + 1}</td>
-        <td class="py-2.5 px-3 text-[#09090b] truncate max-w-sm font-medium">${escapeHtml(title)}</td>
+        <td class="py-2 px-3 w-12">
+          <div class="w-9 h-9 rounded bg-[#f4f4f5] overflow-hidden border border-[#e4e4e7] flex items-center justify-center">
+            <img src="${rowThumb}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://instagram.com/p/${p.shortcode}/media/?size=m';" alt="" class="w-full h-full object-cover">
+          </div>
+        </td>
+        <td class="py-2.5 px-3 text-[#09090b] truncate max-w-sm font-medium">
+          <div class="flex items-center space-x-1.5 mb-0.5">${handleBadge}</div>
+          <div class="truncate">${escapeHtml(title)}</div>
+        </td>
         <td class="py-2.5 px-3 text-[#71717a] whitespace-nowrap">${escapeHtml(p.dateStr || '')}</td>
         <td class="py-2.5 px-3">
-          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${p.mediaType === 'reel' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${p.mediaType || 'reel'}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${p.mediaType === 'reel' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${p.mediaType === 'reel' ? 'Reel' : 'Photo'}</span>
         </td>
         <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(audioText)}</td>
-        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${formatNum(p.views)}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${viewsDisplay}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.likes)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.comments)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.shares)}</td>
