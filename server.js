@@ -1,5 +1,5 @@
 /**
- * Pluc-Insta High-Performance Local Server
+ * VNV-Instagram High-Performance Local Server
  * Zero external runtime dependencies: uses native Node.js http, fs, path, and child_process.
  */
 
@@ -85,7 +85,7 @@ const server = http.createServer((req, res) => {
       const days = parseInt(payload.days, 10) || 45;
 
       console.log(`[server] Triggering live harvester for @${targetHandle}...`);
-      const scriptPath = path.join(__dirname, 'scripts', 'fetch_pluc_instagram.py');
+      const scriptPath = path.join(__dirname, 'scripts', 'fetch_vnv_instagram.py');
 
       execFile('uv', ['run', '--with', 'instaloader', 'python', scriptPath], {
         cwd: __dirname,
@@ -192,9 +192,9 @@ const server = http.createServer((req, res) => {
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    console.log(`[✓] Pluc-Insta Server running at http://localhost:${PORT}`);
+    console.log(`[✓] VNV-Instagram Server running at http://localhost:${PORT}`);
     console.log(`    Data API:     http://localhost:${PORT}/api/data`);
-    console.log(`    Analysis API: http://localhost:${PORT}/api/analysis?handle=pluctv`);
+    console.log(`    Analysis API: http://localhost:${PORT}/api/analysis?handle=valuenetworkventures`);
   });
 }
 

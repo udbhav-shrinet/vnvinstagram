@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node test/primitives.test.js",
-    "harvest": "uv run --with instaloader python scripts/fetch_pluc_instagram.py",
+    "harvest": "uv run --with instaloader python scripts/fetch_vnv_instagram.py",
     "analyze": "python3 scripts/analyze_primitives.py --handle valuenetworkventures"
   },
   "keywords": [

@@ -9,7 +9,7 @@ VNV Instagram Dashboard is a specialized creator analytics and primitive intelli
 ## ✨ Features & Primitives
 
 - **370+ Authentic Posts Tracked**: Full historical and recent post catalog for `@valuenetworkventures` covering agroforestry, climate finance, farmer stories, and carbon reduction initiatives.
-- **Reverse-Engineered GraphQL Pipeline**: Fast, direct extraction bypassing authentication roadblocks and rate-limits (`scripts/fetch_pluc_instagram.py`).
+- **Reverse-Engineered GraphQL Pipeline**: Fast, direct extraction bypassing authentication roadblocks and rate-limits (`scripts/fetch_vnv_instagram.py`).
 - **Precision Snowflake Timestamp Alignment**: Maps Instagram shortcodes and object IDs directly to exact UTC and IST (`Asia/Kolkata`) publishing moments.
 - **Meta Instagram SEO & Explore Engine**: Real-time evaluation of posts against Meta's ranking factors (front-loaded hooks under 125 chars, 3–5 optimal niche tags, in-caption placement).
 - **Google TimesFM Trend Velocity Forecaster**: Autoregressive forecasting classifying topics into `PEAKING`, `BURNING OUT`, `BREAKOUT`, and `SUSTAINED` states.
@@ -47,7 +47,7 @@ vnvinstagram/
 │   ├── vnv_logo.png
 │   └── data/
 ├── scripts/
-│   ├── fetch_pluc_instagram.py  # Instagram reverse-engineered GraphQL harvester
+│   ├── fetch_vnv_instagram.py   # Instagram reverse-engineered GraphQL harvester
 │   └── timesfm_trend_velocity.py# TimesFM autoregressive velocity calculator
 └── test/
     └── primitives.test.js       # Assertion test suite (14 passes)

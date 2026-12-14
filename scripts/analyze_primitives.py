@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pluc-Insta Terminal Primitive Analyzer
+VNV-Instagram Terminal Primitive Analyzer
 Computes and outputs in-depth primitive statistics and leaderboards for Instagram creators.
 """
 
@@ -20,7 +20,7 @@ def format_num(n):
         return f"{n/1_000:.1f}K"
     return str(n)
 
-def run_analysis(handle="pluctv"):
+def run_analysis(handle="valuenetworkventures"):
     if not DATA_FILE.exists():
         print(f"[-] Data file {DATA_FILE} not found.", file=sys.stderr)
         sys.exit(1)
@@ -54,7 +54,7 @@ def run_analysis(handle="pluctv"):
     photos = [p for p in posts if p.get("mediaType") != "reel"]
 
     print("\n" + "="*70)
-    print(f"  PLUC-INSTA PRIMITIVE ANALYSIS REPORT — @{handle.upper()}")
+    print(f"  VNV-INSTAGRAM PRIMITIVE ANALYSIS REPORT — @{handle.upper()}")
     print("="*70)
     print(f"  Creator:          {acc.get('name', handle)} ({profile.get('category', 'Media')})")
     print(f"  Followers:        {followers:,}")
@@ -131,6 +131,6 @@ def run_analysis(handle="pluctv"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--handle", default="pluctv", help="Instagram handle to analyze")
+    parser.add_argument("--handle", default="valuenetworkventures", help="Instagram handle to analyze")
     args = parser.parse_args()
     run_analysis(args.handle)
