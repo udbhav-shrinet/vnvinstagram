@@ -96,6 +96,15 @@
             <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="custom">Custom</button>
           </div>
 
+          <!-- Custom Date Range Picker Container -->
+          <div id="custom-date-container" class="hidden flex items-center space-x-1.5 bg-[#ffffff] border border-[#e4e4e7] rounded px-2 py-0.5 shadow-sm text-xs">
+            <span class="text-[#71717a] text-[11px] font-medium">From:</span>
+            <input type="date" id="custom-date-start" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <span class="text-[#71717a] text-[11px] font-medium">To:</span>
+            <input type="date" id="custom-date-end" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <button id="btn-apply-custom-date" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:opacity-90 transition">Apply</button>
+          </div>
+
           <!-- Handle / Competitor Filter Pills (User Requirement: keep filter for handles as well) -->
           <div class="flex items-center space-x-1 ml-2 bg-[#ffffff] border border-[#e4e4e7] p-0.5 rounded shadow-sm" id="handle-filter-bar">
             <button class="filter-pill active handle-pill text-[11px] py-0.5 px-2 font-semibold" data-handle="all">All Handles</button>

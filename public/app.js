@@ -15,7 +15,7 @@
     youtubeData: null,
     trends: [],
     selectedWindow: 'all',
-    selectedHandle: 'all',
+    selectedHandles: ['all'],
     customStartDate: null,
     customEndDate: null,
     selectedFormat: 'all',
@@ -101,8 +101,8 @@
               timeStr: istTimeStr,
               author: acc.profile?.name || h,
               mediaType: p.isReel ? 'reel' : 'image',
-              // CRITICAL USER INVARIANT: Views only for reels!
-              views: p.isReel ? p.views : null
+              // STRICT USER INVARIANT: Views only for reels! For photos/images, views would be 0.
+              views: p.isReel ? p.views : 0
             });
           });
         });
@@ -158,14 +158,15 @@
       posts = posts.filter(p => (p.timestamp || 0) >= monthStart.getTime());
     } else if (state.selectedWindow === 'custom') {
       if (state.customStartDate) {
-        const s = new Date(state.customStartDate);
-        s.setHours(0, 0, 0, 0);
-        posts = posts.filter(p => (p.timestamp || 0) >= s.getTime());
+        // e.g. "2026-11-01"
+        const [sy, sm, sd] = state.customStartDate.split('-').map(Number);
+        const sTime = new Date(sy, sm - 1, sd, 0, 0, 0, 0).getTime();
+        posts = posts.filter(p => (p.timestamp || 0) >= sTime);
       }
       if (state.customEndDate) {
-        const e = new Date(state.customEndDate);
-        e.setHours(23, 59, 59, 999);
-        posts = posts.filter(p => (p.timestamp || 0) <= e.getTime());
+        const [ey, em, ed] = state.customEndDate.split('-').map(Number);
+        const eTime = new Date(ey, em - 1, ed, 23, 59, 59, 999).getTime();
+        posts = posts.filter(p => (p.timestamp || 0) <= eTime);
       }
     } else if (state.selectedWindow !== 'all') {
       const days = parseInt(state.selectedWindow, 10);
@@ -175,8 +176,8 @@
       }
     }
 
-    if (state.selectedHandle && state.selectedHandle !== 'all') {
-      posts = posts.filter(p => p.handle === state.selectedHandle);
+    if (state.selectedHandles && !state.selectedHandles.includes('all')) {
+      posts = posts.filter(p => state.selectedHandles.includes(p.handle));
     }
 
     if (state.selectedFormat !== 'all') {
@@ -260,7 +261,7 @@
     const reelsRatio = Math.round((reelsCount / totalPosts) * 100);
 
     const totalViews = currentScope.reduce((s, p) => s + (p.isReel ? (p.views || 0) : 0), 0);
-    const avgViews = reelsCount ? Math.round(totalViews / reelsCount) : 0;
+    const avgViews = totalPosts ? Math.round(totalViews / totalPosts) : 0;
     const avgER = (currentScope.reduce((s, p) => s + (p.engagementRate || 0), 0) / totalPosts).toFixed(2);
 
     const erSorted = currentScope.map(p => p.engagementRate || 0).sort((a, b) => a - b);
@@ -1091,7 +1092,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       const audioText = p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 22) || 'Original');
       const rowThumb = `https://instagram.com/p/${p.shortcode}/media/?size=m`;
 
-      const viewsDisplay = p.isReel ? formatNum(p.views) : '<span class="text-[#a1a1aa] font-normal">—</span>';
+      const viewsDisplay = p.isReel ? formatNum(p.views) : '0';
       const handleBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="color: ${p.color}; background-color: ${p.color}15;">@${escapeHtml(p.handle)}</span>`;
 
       tr.innerHTML = `
@@ -2276,16 +2277,56 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
         const endInput = document.getElementById('custom-date-end');
         state.customStartDate = startInput?.value || null;
         state.customEndDate = endInput?.value || null;
+        state.selectedWindow = 'custom';
         applyFilters();
         renderAll();
       });
     }
 
+    // Also auto-apply when change event fires on date inputs
+    document.getElementById('custom-date-start')?.addEventListener('change', (e) => {
+      state.customStartDate = e.target.value || null;
+      state.selectedWindow = 'custom';
+      applyFilters();
+      renderAll();
+    });
+    document.getElementById('custom-date-end')?.addEventListener('change', (e) => {
+      state.customEndDate = e.target.value || null;
+      state.selectedWindow = 'custom';
+      applyFilters();
+      renderAll();
+    });
+
     document.querySelectorAll('.handle-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.handle-pill').forEach(b => b.classList.remove('active', 'font-semibold'));
-        btn.classList.add('active', 'font-semibold');
-        state.selectedHandle = btn.dataset.handle;
+        const h = btn.dataset.handle;
+        if (h === 'all') {
+          state.selectedHandles = ['all'];
+          document.querySelectorAll('.handle-pill').forEach(b => {
+            if (b.dataset.handle === 'all') b.classList.add('active', 'font-semibold');
+            else b.classList.remove('active', 'font-semibold');
+          });
+        } else {
+          // Toggle this handle
+          if (state.selectedHandles.includes('all')) {
+            state.selectedHandles = [h];
+          } else if (state.selectedHandles.includes(h)) {
+            state.selectedHandles = state.selectedHandles.filter(x => x !== h);
+            if (state.selectedHandles.length === 0) state.selectedHandles = ['all'];
+          } else {
+            state.selectedHandles.push(h);
+          }
+
+          // Update UI styles
+          document.querySelectorAll('.handle-pill').forEach(b => {
+            const bh = b.dataset.handle;
+            if (state.selectedHandles.includes(bh)) {
+              b.classList.add('active', 'font-semibold');
+            } else {
+              b.classList.remove('active', 'font-semibold');
+            }
+          });
+        }
         applyFilters();
         renderAll();
       });
