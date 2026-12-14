@@ -66,7 +66,7 @@ def fetch_all_vnv_graphql(handle=DEFAULT_HANDLE, max_posts=1000):
     """
     Reverse-Engineered GraphQL Pagination Client
     Iterates through the cursor stream to harvest all 370+ posts for @valuenetworkventures.
-    Supports authenticated doc_id 9310670392322965 with automatic direct fallback.
+    Supports authenticated doc_id 9310670392322965 with automatic direct GraphQL fallback.
     """
     session_id, user_id, _ = get_session_credentials()
     all_edges = []
@@ -195,6 +195,9 @@ def fetch_all_vnv_graphql(handle=DEFAULT_HANDLE, max_posts=1000):
 
     print(f"[✓] Harvested {len(all_edges)} posts via reverse-engineered GraphQL.")
     return all_edges
+
+# Backward compatible alias
+fetch_all_pluc_graphql = fetch_all_vnv_graphql
 
 def save_posts_to_store(raw_edges, handle=DEFAULT_HANDLE, followers_count=DEFAULT_FOLLOWERS, posts_count=DEFAULT_POSTS_COUNT):
     now = datetime.now(timezone.utc)
@@ -372,6 +375,10 @@ if __name__ == '__main__':
     print(f" User ID:           {user_id or 'Not configured'}")
     print("=================================================================")
 
-    edges = fetch_all_vnv_graphql(DEFAULT_HANDLE)
-    if edges:
-        save_posts_to_store(edges, DEFAULT_HANDLE)
+    if mode == '--all' or mode == 'all':
+        edges = fetch_all_vnv_graphql(DEFAULT_HANDLE)
+        if edges:
+            save_posts_to_store(edges, DEFAULT_HANDLE)
+    else:
+        print("[*] Diagnostic complete. To trigger full GraphQL cursor pagination, run:")
+        print("    python scripts/fetch_vnv_instagram.py --all")
