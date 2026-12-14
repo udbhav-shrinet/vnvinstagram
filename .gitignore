@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.instagram
+.DS_Store
+*.log
+.vercel
+/tmp
+__pycache__/
+pluctv/
