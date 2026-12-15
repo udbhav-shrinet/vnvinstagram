@@ -2159,15 +2159,29 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   function renderLinkedInRadar() {
     if (!state.linkedinData) return;
     const { companies, posts } = state.linkedinData;
-    
-    // Dynamic LinkedIn KPI Ribbon
-    const totalLiPosts = posts.length;
-    const totalLiReactions = posts.reduce((sum, p) => sum + (p.reactions || 0), 0);
+    const selectedOrg = state.liSelectedOrg || 'all';
+    const query = (state.liSearchQuery || '').toLowerCase();
+
+    // 1. Filter posts and companies by selected organization and search query
+    let targetPosts = selectedOrg === 'all' ? posts : posts.filter(p => p.slug === selectedOrg);
+    if (query) {
+      targetPosts = targetPosts.filter(p => (p.text || '').toLowerCase().includes(query) || (p.company || '').toLowerCase().includes(query));
+    }
+
+    const targetCompanies = selectedOrg === 'all'
+      ? Object.values(companies)
+      : (companies[selectedOrg] ? [companies[selectedOrg]] : Object.values(companies));
+
+    // 2. Dynamic LinkedIn KPI Ribbon (Updates upon filter selection)
+    const totalLiPosts = targetPosts.length;
+    const totalLiReactions = targetPosts.reduce((sum, p) => sum + (p.reactions || 0), 0);
     const avgLiReactions = totalLiPosts ? Math.round(totalLiReactions / totalLiPosts) : 0;
-    const topFollowed = Math.max(...Object.values(companies).map(c => c.followers || 0));
+    const totalLiComments = targetPosts.reduce((sum, p) => sum + (p.comments || 0), 0);
+    const totalLiReposts = targetPosts.reduce((sum, p) => sum + (p.reposts || 0), 0);
+    const totalEmployees = targetCompanies.reduce((sum, c) => sum + (c.employees || 0), 0);
 
     const liPostsEl = document.getElementById('li-kpi-posts');
-    if (liPostsEl) liPostsEl.textContent = totalLiPosts;
+    if (liPostsEl) liPostsEl.textContent = totalLiPosts.toLocaleString();
 
     const liReactionsEl = document.getElementById('li-kpi-reactions');
     if (liReactionsEl) liReactionsEl.textContent = totalLiReactions.toLocaleString();
@@ -2175,15 +2189,21 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     const liAvgEl = document.getElementById('li-kpi-avg-reactions');
     if (liAvgEl) liAvgEl.textContent = avgLiReactions.toLocaleString();
 
-    const liTopEl = document.getElementById('li-kpi-top-followed');
-    if (liTopEl) liTopEl.textContent = topFollowed.toLocaleString();
+    const liCommentsEl = document.getElementById('li-kpi-comments');
+    if (liCommentsEl) liCommentsEl.textContent = totalLiComments.toLocaleString();
 
-    // 1. Follower Chart
+    const liRepostsEl = document.getElementById('li-kpi-reposts');
+    if (liRepostsEl) liRepostsEl.textContent = totalLiReposts.toLocaleString();
+
+    const liWorkforceEl = document.getElementById('li-kpi-employees');
+    if (liWorkforceEl) liWorkforceEl.textContent = totalEmployees.toLocaleString();
+
+    // 3. Follower Chart (Dynamic per selected company)
     const ctxFollowers = document.getElementById('chart-li-followers');
     if (ctxFollowers) {
-      const labels = Object.values(companies).map(c => c.name);
-      const data = Object.values(companies).map(c => c.followers);
-      const colors = Object.values(companies).map(c => c.color);
+      const labels = targetCompanies.map(c => c.name);
+      const data = targetCompanies.map(c => c.followers);
+      const colors = targetCompanies.map(c => c.color);
 
       if (state.charts.liFollowers) state.charts.liFollowers.destroy();
       state.charts.liFollowers = new Chart(ctxFollowers, {
@@ -2209,12 +2229,12 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
-    // 2. Engagement Distribution
+    // 4. Engagement Distribution Chart (Dynamic per selected company)
     const ctxEngage = document.getElementById('chart-li-engagements');
     if (ctxEngage) {
       const engMap = {};
       const colorMap = {};
-      posts.forEach(p => {
+      targetPosts.forEach(p => {
         engMap[p.company] = (engMap[p.company] || 0) + p.totalEngagements;
         if (!colorMap[p.company]) colorMap[p.company] = p.color;
       });
@@ -2225,7 +2245,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
       if (state.charts.liEngage) state.charts.liEngage.destroy();
       state.charts.liEngage = new Chart(ctxEngage, {
-        type: 'doughnut',
+        type: labels.length === 1 ? 'bar' : 'doughnut',
         data: {
           labels: labels,
           datasets: [{
@@ -2239,18 +2259,18 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'right', labels: { color: chartStyles.color, font: { size: 10 } } }
+            legend: { position: labels.length === 1 ? 'none' : 'right', labels: { color: chartStyles.color, font: { size: 10 } } }
           }
         }
       });
     }
 
-    // 3. Workforce / Team Size Comparison
+    // 5. Workforce / Team Size Comparison Chart
     const ctxWorkforce = document.getElementById('chart-li-workforce');
     if (ctxWorkforce) {
-      const labels = Object.values(companies).map(c => c.name);
-      const data = Object.values(companies).map(c => c.employees || 0);
-      const colors = Object.values(companies).map(c => c.color);
+      const labels = targetCompanies.map(c => c.name);
+      const data = targetCompanies.map(c => c.employees || 0);
+      const colors = targetCompanies.map(c => c.color);
 
       if (state.charts.liWorkforce) state.charts.liWorkforce.destroy();
       state.charts.liWorkforce = new Chart(ctxWorkforce, {
@@ -2276,21 +2296,11 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       });
     }
 
-    // 4. Render Post Feed with Filter Support
+    // 6. Render Post Feed with Filter Support
     const feed = document.getElementById('li-posts-container');
-    const selectedOrg = state.liSelectedOrg || 'all';
-    const query = (state.liSearchQuery || '').toLowerCase();
-
-    let filteredLiPosts = posts;
-    if (selectedOrg !== 'all') {
-      filteredLiPosts = filteredLiPosts.filter(p => p.slug === selectedOrg);
-    }
-    if (query) {
-      filteredLiPosts = filteredLiPosts.filter(p => (p.text || '').toLowerCase().includes(query) || (p.company || '').toLowerCase().includes(query));
-    }
     if (feed) {
       feed.innerHTML = '';
-      filteredLiPosts.forEach(p => {
+      targetPosts.forEach(p => {
         const item = document.createElement('div');
         item.className = 'p-3.5 rounded-lg border border-[#e4e4e7] bg-[#fcfcfd] space-y-2 hover:border-[#0a66c2] transition';
         item.innerHTML = `
@@ -2322,12 +2332,24 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   function renderYouTubeIntel() {
     if (!state.youtubeData) return;
     const { channels, videos } = state.youtubeData;
+    const selectedChannel = state.ytSelectedChannel || 'all';
+    const query = (state.ytSearchQuery || '').toLowerCase();
+
+    // Dynamic filtering per selected channel and search query
+    let targetVideos = selectedChannel === 'all' ? videos : videos.filter(v => v.handle === selectedChannel);
+    if (query) {
+      targetVideos = targetVideos.filter(v => (v.title || '').toLowerCase().includes(query) || (v.description || '').toLowerCase().includes(query));
+    }
+
+    const targetChannels = selectedChannel === 'all'
+      ? Object.values(channels)
+      : (channels[selectedChannel] ? [channels[selectedChannel]] : Object.values(channels));
 
     // Dynamic YouTube KPI Ribbon
-    const totalVideos = videos.length;
-    const totalViews = videos.reduce((sum, v) => sum + (v.views || 0), 0);
+    const totalVideos = targetVideos.length;
+    const totalViews = targetVideos.reduce((sum, v) => sum + (v.views || 0), 0);
     const avgViews = totalVideos ? Math.round(totalViews / totalVideos) : 0;
-    const topSubs = Math.max(...Object.values(channels).map(c => c.subscribers || 0));
+    const topSubs = targetChannels.reduce((sum, c) => sum + (c.subscribers || 0), 0);
 
     const ytVideosEl = document.getElementById('yt-kpi-videos') || document.getElementById('yt-kpi-count');
     if (ytVideosEl) ytVideosEl.textContent = `${totalVideos} Videos`;
@@ -2346,7 +2368,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     if (ctxViews) {
       const viewsMap = {};
       const colorMap = {};
-      videos.forEach(v => {
+      targetVideos.forEach(v => {
         const title = v.channelTitle || v.handle;
         viewsMap[title] = (viewsMap[title] || 0) + v.views;
         if (!colorMap[title]) colorMap[title] = v.color;
@@ -2452,22 +2474,12 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     // 4. YouTube Video Cards Grid with Filters
     const vContainer = document.getElementById('yt-videos-container');
-    const selectedChannel = state.ytSelectedChannel || 'all';
-    const query = (state.ytSearchQuery || '').toLowerCase();
-
-    let filteredYtVideos = videos;
-    if (selectedChannel !== 'all') {
-      filteredYtVideos = filteredYtVideos.filter(v => v.handle === selectedChannel);
-    }
-    if (query) {
-      filteredYtVideos = filteredYtVideos.filter(v => (v.title || '').toLowerCase().includes(query) || (v.channelTitle || '').toLowerCase().includes(query));
-    }
     if (vContainer) {
       vContainer.innerHTML = '';
-      if (!filteredYtVideos.length) {
+      if (!targetVideos.length) {
         vContainer.innerHTML = '<div class="col-span-full py-8 text-center text-xs text-[#71717a]">No videos matching the selected filter in the 1-year window.</div>';
       }
-      filteredYtVideos.forEach(v => {
+      targetVideos.forEach(v => {
         const card = document.createElement('div');
         card.className = 'panel-card p-3 space-y-2 flex flex-col justify-between hover:border-[#ef4444] transition';
         card.innerHTML = `
