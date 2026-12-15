@@ -55,11 +55,10 @@
 
   async function loadData() {
     try {
-      const [instaRes, trendsRes, liRes, ytRes] = await Promise.all([
-        fetch('./data/instagram.json?v=7.0'),
-        fetch('./data/trends.json?v=7.0').catch(() => ({ ok: false })),
-        fetch('./data/linkedin.json?v=7.0').catch(() => ({ ok: false })),
-        fetch('./data/youtube.json?v=7.0').catch(() => ({ ok: false }))
+      const [instaRes, liRes, ytRes] = await Promise.all([
+        fetch('./data/instagram.json?v=8.0'),
+        fetch('./data/linkedin.json?v=8.0').catch(() => ({ ok: false })),
+        fetch('./data/youtube.json?v=8.0').catch(() => ({ ok: false }))
       ]);
 
       if (instaRes.ok) {
@@ -90,6 +89,8 @@
               minute: '2-digit'
             });
 
+            const hasViews = typeof p.views === 'number' && p.views > 0;
+            const isActualReel = Boolean(p.isReel && hasViews);
             combined.push({
               ...p,
               handle: h,
@@ -100,9 +101,10 @@
               dateStr: istDateStr,
               timeStr: istTimeStr,
               author: acc.profile?.name || h,
-              mediaType: p.isReel ? 'reel' : 'image',
-              // STRICT USER INVARIANT: Views only for reels! For photos/images, views would be 0.
-              views: p.isReel ? p.views : 0
+              isReel: isActualReel,
+              mediaType: isActualReel ? 'reel' : ((p.type === 'Carousel' || p.mediaType === 'carousel') ? 'carousel' : 'image'),
+              // STRICT USER INVARIANT: Views only for reels! For photos/images, views are 0.
+              views: isActualReel ? p.views : 0
             });
           });
         });
@@ -115,12 +117,6 @@
 
       if (ytRes.ok && typeof ytRes.json === 'function') {
         state.youtubeData = await ytRes.json();
-      }
-
-      if (trendsRes.ok && typeof trendsRes.json === 'function') {
-        const trendsData = await trendsRes.json();
-        state.trends = trendsData.trends || [];
-        state.timesfmTopics = trendsData.timesfm_trend_velocity?.topics || [];
       }
 
       applyFilters();
@@ -1163,7 +1159,6 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
         <td class="py-2.5 px-3">
           <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold bg-[#f4f4f5] text-[#09090b] border border-[#e4e4e7]">${p.format}</span>
         </td>
-        <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(p.audio || '-')}</td>
         <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${formatNum(p.views)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.likes)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.comments)}</td>
@@ -1191,7 +1186,9 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     // 1. Instagram Posts
     if (platform === 'all' || platform === 'instagram') {
       state.filteredPosts.forEach(p => {
-        const isReelPost = Boolean(p.isReel || p.type === 'Reel' || p.mediaType === 'reel');
+        const hasViews = typeof p.views === 'number' && p.views > 0;
+        const isReelPost = Boolean(p.isReel && hasViews);
+        const formatName = isReelPost ? 'Reel' : (p.type === 'Carousel' || p.mediaType === 'carousel' ? 'Carousel' : 'Photo');
         combinedItems.push({
           platform: 'Instagram',
           platformBadge: '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-pink-50 text-pink-700 border border-pink-200">Instagram</span>',
@@ -1203,9 +1200,8 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
           timestamp: p.timestamp,
           dateStr: p.dateStr,
           timeStr: p.timeStr || '',
-          format: isReelPost ? 'Reel' : (p.type === 'Carousel' ? 'Carousel' : 'Photo'),
-          formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${isReelPost ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${isReelPost ? 'Reel' : (p.type === 'Carousel' ? 'Carousel' : 'Photo')}</span>`,
-          audioText: p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 22) || 'Original'),
+          format: formatName,
+          formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${isReelPost ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${formatName}</span>`,
           views: isReelPost ? (p.views || 0) : 0,
           likes: p.likes || 0,
           comments: p.comments || 0,
@@ -1335,7 +1331,6 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
         <td class="py-2.5 px-3">
           ${item.formatBadge}
         </td>
-        <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(item.audioText)}</td>
         <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${viewsDisplay}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(item.likes)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(item.comments)}</td>
@@ -2581,8 +2576,6 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     if (state.currentView === 'leaderboards') renderLeaderboards();
     if (state.currentView === 'table') renderMasterTable();
     if (state.currentView === 'reports') renderReports();
-    if (state.currentView === 'audio') renderAudioTab();
-    if (state.currentView === 'trends') renderTrendRadar();
     if (state.currentView === 'seo') renderSEOTab();
   }
 
@@ -2911,7 +2904,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
           state.tableSortAsc = !state.tableSortAsc;
         } else {
           state.tableSortCol = col;
-          state.tableSortAsc = (col === 'title' || col === 'mediaType' || col === 'hasSong');
+          state.tableSortAsc = (col === 'title' || col === 'mediaType');
         }
         document.querySelectorAll('th.sortable-th').forEach(t => t.classList.remove('active-sort'));
         th.classList.add('active-sort');
