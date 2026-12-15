@@ -927,7 +927,23 @@
         </p>
       </div>
 
-      <!-- LinkedIn Comparative Visualizations -->
+      <!-- LinkedIn Filter Toolbar (Integrated with Platform Dropdowns) -->
+      <div class="panel-card p-3 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f8fafc]">
+        <div class="flex items-center space-x-3">
+          <label class="text-[11px] font-semibold text-[#71717a] uppercase">Filter Organization:</label>
+          <select id="filter-linkedin-org" class="text-[11px] py-1 px-2.5 font-medium rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none cursor-pointer">
+            <option value="all">All Tracked Entities (7)</option>
+            <option value="value-network-ventures">VNV</option>
+            <option value="alt-carbon">Alt Carbon</option>
+            <option value="varaha-carbontech">Varaha</option>
+            <option value="boomitra">Boomitra</option>
+            <option value="maticarbon">Mati</option>
+            <option value="ecosecurities">EcoSecurities</option>
+            <option value="south-pole-global">South Pole</option>
+          </select>
+        </div>
+        <input type="text" id="li-search" placeholder="Search LinkedIn announcements..." class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-2.5 py-1 text-xs focus:outline-none focus:border-[#0a66c2] w-64">
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="panel-card p-5">
           <h4 class="text-sm font-semibold text-[#09090b] mb-1">LinkedIn Follower Benchmark</h4>
@@ -981,7 +997,23 @@
         </p>
       </div>
 
-      <!-- YouTube Charts (3 Analytical Visualizations) -->
+      <!-- YouTube Filter Toolbar (Integrated with Platform Dropdowns) -->
+      <div class="panel-card p-3 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f8fafc]">
+        <div class="flex items-center space-x-3">
+          <label class="text-[11px] font-semibold text-[#71717a] uppercase">Filter Channel:</label>
+          <select id="filter-youtube-channel" class="text-[11px] py-1 px-2.5 font-medium rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none cursor-pointer">
+            <option value="all">All Channels (7)</option>
+            <option value="valuenetworkventures">VNV</option>
+            <option value="altcarbon">Alt Carbon</option>
+            <option value="varaha">Varaha</option>
+            <option value="maticarbon">Mati</option>
+            <option value="boomitra">Boomitra</option>
+            <option value="ecosecurities">EcoSecurities</option>
+            <option value="southpole">South Pole</option>
+          </select>
+        </div>
+        <input type="text" id="yt-search" placeholder="Search YouTube titles, keywords..." class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-2.5 py-1 text-xs focus:outline-none focus:border-[#ef4444] w-64">
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="panel-card p-5">
           <h4 class="text-sm font-semibold text-[#09090b] mb-1">YouTube 1-Year Views by Channel</h4>

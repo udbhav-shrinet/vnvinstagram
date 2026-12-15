@@ -2230,6 +2230,26 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       targetPosts = targetPosts.filter(p => (p.text || '').toLowerCase().includes(query) || (p.company || '').toLowerCase().includes(query));
     }
 
+    if (state.selectedWindow === 'today') {
+      const s = new Date(); s.setHours(0, 0, 0, 0);
+      targetPosts = targetPosts.filter(p => (p.timestamp || 0) >= s.getTime());
+    } else if (state.selectedWindow === 'week') {
+      const cutoff = Date.now() - (7 * 86400 * 1000);
+      targetPosts = targetPosts.filter(p => (p.timestamp || 0) >= cutoff);
+    } else if (state.selectedWindow === 'month') {
+      const cutoff = Date.now() - (30 * 86400 * 1000);
+      targetPosts = targetPosts.filter(p => (p.timestamp || 0) >= cutoff);
+    } else if (state.selectedWindow === 'custom') {
+      if (state.customStartDate) {
+        const [sy, sm, sd] = state.customStartDate.split('-').map(Number);
+        targetPosts = targetPosts.filter(p => (p.timestamp || 0) >= new Date(sy, sm - 1, sd).getTime());
+      }
+      if (state.customEndDate) {
+        const [ey, em, ed] = state.customEndDate.split('-').map(Number);
+        targetPosts = targetPosts.filter(p => (p.timestamp || 0) <= new Date(ey, em - 1, ed, 23, 59, 59, 999).getTime());
+      }
+    }
+
     const targetCompanies = selectedOrg === 'all'
       ? Object.values(companies)
       : (companies[selectedOrg] ? [companies[selectedOrg]] : Object.values(companies));
@@ -2401,6 +2421,26 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     let targetVideos = selectedChannel === 'all' ? videos : videos.filter(v => v.handle === selectedChannel);
     if (query) {
       targetVideos = targetVideos.filter(v => (v.title || '').toLowerCase().includes(query) || (v.description || '').toLowerCase().includes(query));
+    }
+
+    if (state.selectedWindow === 'today') {
+      const s = new Date(); s.setHours(0, 0, 0, 0);
+      targetVideos = targetVideos.filter(v => (v.timestamp || 0) >= s.getTime());
+    } else if (state.selectedWindow === 'week') {
+      const cutoff = Date.now() - (7 * 86400 * 1000);
+      targetVideos = targetVideos.filter(v => (v.timestamp || 0) >= cutoff);
+    } else if (state.selectedWindow === 'month') {
+      const cutoff = Date.now() - (30 * 86400 * 1000);
+      targetVideos = targetVideos.filter(v => (v.timestamp || 0) >= cutoff);
+    } else if (state.selectedWindow === 'custom') {
+      if (state.customStartDate) {
+        const [sy, sm, sd] = state.customStartDate.split('-').map(Number);
+        targetVideos = targetVideos.filter(v => (v.timestamp || 0) >= new Date(sy, sm - 1, sd).getTime());
+      }
+      if (state.customEndDate) {
+        const [ey, em, ed] = state.customEndDate.split('-').map(Number);
+        targetVideos = targetVideos.filter(v => (v.timestamp || 0) <= new Date(ey, em - 1, ed, 23, 59, 59, 999).getTime());
+      }
     }
 
     const targetChannels = selectedChannel === 'all'
@@ -2788,18 +2828,10 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       renderAll();
     });
 
-    // LinkedIn Organization Filters & Search Listeners
-    document.querySelectorAll('.li-org-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.li-org-filter').forEach(b => {
-          b.classList.remove('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
-          b.classList.add('bg-[#ffffff]', 'font-medium');
-        });
-        btn.classList.add('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
-        btn.classList.remove('bg-[#ffffff]', 'font-medium');
-        state.liSelectedOrg = btn.dataset.org;
-        renderLinkedInRadar();
-      });
+    // LinkedIn Organization Dropdown Listener
+    document.getElementById('filter-linkedin-org')?.addEventListener('change', (e) => {
+      state.liSelectedOrg = e.target.value;
+      renderLinkedInRadar();
     });
 
     document.getElementById('li-search')?.addEventListener('input', (e) => {
@@ -2807,18 +2839,10 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       renderLinkedInRadar();
     });
 
-    // YouTube Channel Filters & Search Listeners
-    document.querySelectorAll('.yt-channel-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.yt-channel-filter').forEach(b => {
-          b.classList.remove('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
-          b.classList.add('bg-[#ffffff]', 'font-medium');
-        });
-        btn.classList.add('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
-        btn.classList.remove('bg-[#ffffff]', 'font-medium');
-        state.ytSelectedChannel = btn.dataset.channel;
-        renderYouTubeIntel();
-      });
+    // YouTube Channel Dropdown Listener
+    document.getElementById('filter-youtube-channel')?.addEventListener('change', (e) => {
+      state.ytSelectedChannel = e.target.value;
+      renderYouTubeIntel();
     });
 
     document.getElementById('yt-search')?.addEventListener('input', (e) => {
@@ -2830,7 +2854,37 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     const filterHandleSelect = document.getElementById('filter-handle');
     if (filterHandleSelect) {
       filterHandleSelect.addEventListener('change', (e) => {
-        state.selectedHandles = [e.target.value];
+        const val = e.target.value;
+        state.selectedHandles = [val];
+
+        // Also synchronize LinkedIn & YouTube filters
+        const liMap = {
+          'all': 'all',
+          'valuenetworkventures': 'value-network-ventures',
+          'altcarbonindia': 'alt-carbon',
+          'varaha.earth': 'varaha-carbontech',
+          'boomitrahq': 'boomitra',
+          'southpoleglobal': 'south-pole-global'
+        };
+        const ytMap = {
+          'all': 'all',
+          'valuenetworkventures': 'valuenetworkventures',
+          'altcarbonindia': 'altcarbon',
+          'varaha.earth': 'varaha',
+          'boomitrahq': 'boomitra',
+          'southpoleglobal': 'southpole'
+        };
+        if (liMap[val]) {
+          state.liSelectedOrg = liMap[val];
+          const liSel = document.getElementById('filter-linkedin-org');
+          if (liSel) liSel.value = liMap[val];
+        }
+        if (ytMap[val]) {
+          state.ytSelectedChannel = ytMap[val];
+          const ytSel = document.getElementById('filter-youtube-channel');
+          if (ytSel) ytSel.value = ytMap[val];
+        }
+
         applyFilters();
         renderAll();
       });
