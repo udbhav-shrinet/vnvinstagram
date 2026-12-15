@@ -54,6 +54,17 @@
       "totalViews": 195000,
       "thumbnail": "https://yt3.googleusercontent.com/ytc/AIdro_kX...",
       "customUrl": "@SouthPole"
+    },
+    "varaha": {
+      "channelId": "UC_varaha_carbon",
+      "title": "Varaha",
+      "handle": "varaha",
+      "color": "#8b5cf6",
+      "subscribers": 410,
+      "totalVideos": 3,
+      "totalViews": 5611,
+      "thumbnail": "https://i.ytimg.com/vi/-koi5fcCMkg/mqdefault.jpg",
+      "customUrl": "@Varaha"
     }
   },
   "videos": [
@@ -98,6 +109,26 @@
       "url": "https://www.youtube.com/watch?v=dXahTwaxsro"
     },
     {
+      "id": "sZlxk7-S9Pk",
+      "channelId": "UC_varaha_carbon",
+      "channelTitle": "Varaha",
+      "handle": "varaha",
+      "color": "#8b5cf6",
+      "title": "Turning India's Unwanted Biomass into Stored Carbon | Varaha Artisanal Biochar",
+      "description": "Across India, local communities are transforming unwanted biomass into biochar with Varaha. A field documentary capturing the artisanal biochar program in Rajasthan and Maharashtra.",
+      "publishedAt": "2026-10-18T14:00:00+00:00",
+      "timestamp": 1792329600000,
+      "dateStr": "Oct 18, 2026",
+      "timeStr": "07:30 PM",
+      "views": 2340,
+      "likes": 85,
+      "comments": 12,
+      "durationSec": 2175,
+      "durationFormatted": "36:15",
+      "thumbnail": "https://i.ytimg.com/vi/sZlxk7-S9Pk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=sZlxk7-S9Pk"
+    },
+    {
       "id": "7EDc4Y21Yys",
       "channelId": "UCi4ndp_DVmBW1lJYiBYQAHg",
       "channelTitle": "South Pole",
@@ -116,6 +147,26 @@
       "durationFormatted": "1:15",
       "thumbnail": "https://i.ytimg.com/vi/7EDc4Y21Yys/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=7EDc4Y21Yys"
+    },
+    {
+      "id": "-koi5fcCMkg",
+      "channelId": "UC_varaha_carbon",
+      "channelTitle": "Varaha",
+      "handle": "varaha",
+      "color": "#8b5cf6",
+      "title": "Indo-Gangetic Plains Regenerative Agriculture Project | Varaha",
+      "description": "Discover how innovative practices are transforming farming across Haryana, Punjab, Uttar Pradesh, Bihar with Varaha's dMRV platform and carbon quantification.",
+      "publishedAt": "2026-06-11T10:00:00+00:00",
+      "timestamp": 1781258400000,
+      "dateStr": "Jun 11, 2026",
+      "timeStr": "03:30 PM",
+      "views": 1621,
+      "likes": 30,
+      "comments": 4,
+      "durationSec": 275,
+      "durationFormatted": "4:35",
+      "thumbnail": "https://i.ytimg.com/vi/-koi5fcCMkg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-koi5fcCMkg"
     },
     {
       "id": "JJ8pYtxQ8L8",
@@ -216,6 +267,26 @@
       "durationFormatted": "1:09",
       "thumbnail": "https://i.ytimg.com/vi/CY9ItsluZbg/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CY9ItsluZbg"
+    },
+    {
+      "id": "Rh2i3Vrjs2o",
+      "channelId": "UC_varaha_carbon",
+      "channelTitle": "Varaha",
+      "handle": "varaha",
+      "color": "#8b5cf6",
+      "title": "Varaha Bags 0 M For Regenerative Agriculture Project | CNBC-TV18",
+      "description": "Mirova invests 0 mn in Varaha Earth's regenerative agri project, marking India's largest carbon transaction. Madhur Jain discusses scaling dMRV.",
+      "publishedAt": "2025-11-14T08:30:00+00:00",
+      "timestamp": 1763109000000,
+      "dateStr": "Nov 14, 2025",
+      "timeStr": "02:00 PM",
+      "views": 1650,
+      "likes": 26,
+      "comments": 2,
+      "durationSec": 416,
+      "durationFormatted": "6:56",
+      "thumbnail": "https://i.ytimg.com/vi/Rh2i3Vrjs2o/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Rh2i3Vrjs2o"
     },
     {
       "id": "egPaRQjUIEA",
@@ -459,7 +530,7 @@
     }
   ],
   "meta": {
-    "lastUpdated": "2026-12-14T11:33:01.886962+00:00",
-    "totalVideos1Year": 20
+    "lastUpdated": "2026-12-15T12:00:00+00:00",
+    "totalVideos1Year": 23
   }
 }
