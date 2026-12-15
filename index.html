@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <title>VNV Instagram Dashboard — Value Network Ventures (@valuenetworkventures)</title>
+  <title>Climate Intelligence Hub — Cross-Platform Benchmark (VNV & Industry Peers)</title>
 
   <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,8 +39,8 @@
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <h1 class="text-sm font-semibold text-[#09090b] tracking-tight">VNV Instagram Dashboard</h1>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]">@valuenetworkventures</span>
+            <h1 class="text-sm font-semibold text-[#09090b] tracking-tight">Climate Intelligence Benchmark</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]" id="header-brand-badge">Cross-Platform Suite</span>
           </div>
           <p class="text-[11px] text-[#71717a]" id="header-brand-subtitle">
             Communities & Climate Action · 784 Followers
@@ -48,34 +48,34 @@
         </div>
       </div>
 
-      <!-- Navigation Views Tabs (3 Main Platform Tabs + Deep Sub-views) -->
+      <!-- Navigation Views Tabs (Clean Professional SaaS Styling) -->
       <nav class="flex items-center space-x-1 bg-[#f4f4f5] p-1 rounded-lg border border-[#e4e4e7]">
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-semibold text-[#ffffff] bg-[#09090b] transition shadow-sm flex items-center space-x-1.5" data-view="dashboard">
-          <span>📸</span><span>Instagram Benchmark</span>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-semibold text-[#ffffff] bg-[#09090b] transition shadow-sm" data-view="dashboard">
+          Instagram Benchmark
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition flex items-center space-x-1.5" data-view="linkedin">
-          <span>💼</span><span>LinkedIn Radar (4M)</span>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="linkedin">
+          LinkedIn Radar (4M)
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition flex items-center space-x-1.5" data-view="youtube">
-          <span>🎥</span><span>YouTube Intel (1Y)</span>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="youtube">
+          YouTube Intel (1Y)
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="leaderboards">
-          <span>🏆</span><span>Leaderboards</span>
+          Leaderboards
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="trends">
-          <span>⚡</span><span>Competitor Trends</span>
+          Competitor Trends
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
-          <span>📋</span><span>Master Catalog</span>
+          Cross-Platform Catalog
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="audio">
-          <span>🎵</span><span>Audio Intelligence</span>
+          Audio Intelligence
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="seo">
-          <span>🔍</span><span>SEO & Discoverability</span>
+          SEO & Discoverability
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
-          <span>📊</span><span>Executive Reports</span>
+          Executive Reports
         </button>
       </nav>
 
@@ -435,7 +435,8 @@
 
       <div class="border-b border-[#e4e4e7] bg-[#ffffff] px-4 pt-2 flex flex-wrap gap-2 items-center justify-between">
         <div class="flex flex-wrap space-x-1" id="leaderboard-tabs">
-          <button class="leaderboard-tab active" data-tab="today">Today's Top</button>
+          <button class="leaderboard-tab active" data-tab="all">All-Time Top</button>
+          <button class="leaderboard-tab" data-tab="today">Today</button>
           <button class="leaderboard-tab" data-tab="weekly">Weekly Top</button>
           <button class="leaderboard-tab" data-tab="monthly">Monthly Top</button>
           <button class="leaderboard-tab" data-tab="er">Highest Engagement</button>
@@ -490,9 +491,18 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e7] pb-3 pt-2">
-        <div>
-          <h3 class="text-sm font-semibold text-[#09090b]">Master Content Catalog (<span id="table-total-count">0</span> posts)</h3>
-          <p class="text-xs text-[#71717a]">Click any column header to sort ascending/descending</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-[#09090b]">Cross-Platform Content Catalog (<span id="table-total-count">0</span> items)</h3>
+            <p class="text-xs text-[#71717a]">Unified multi-platform repository across Instagram, LinkedIn, and YouTube</p>
+          </div>
+          <!-- Platform Filter Tabs within Master Catalog -->
+          <div class="flex items-center space-x-1 bg-[#ffffff] border border-[#e4e4e7] p-0.5 rounded shadow-sm text-xs ml-2">
+            <button class="px-2.5 py-0.5 rounded font-semibold bg-[#09090b] text-[#ffffff] catalog-platform-btn active" data-platform="all">All Platforms</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] catalog-platform-btn" data-platform="instagram">Instagram</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] catalog-platform-btn" data-platform="linkedin">LinkedIn</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] catalog-platform-btn" data-platform="youtube">YouTube</button>
+          </div>
         </div>
         
         <div class="flex items-center space-x-2">
@@ -505,14 +515,15 @@
           <thead>
             <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
               <th class="py-2.5 px-3">Thumb</th>
+              <th class="py-2.5 px-3">Platform</th>
               <th class="py-2.5 px-3 sortable-th active-sort max-w-sm" data-sort="title">Title / Caption <span id="sort-arrow-title"></span></th>
               <th class="py-2.5 px-3 sortable-th" data-sort="timestamp">Published Time <span id="sort-arrow-timestamp">▼</span></th>
               <th class="py-2.5 px-3 sortable-th" data-sort="mediaType">Format <span id="sort-arrow-mediaType"></span></th>
               <th class="py-2.5 px-3 sortable-th" data-sort="hasSong">Audio / Song <span id="sort-arrow-hasSong"></span></th>
               <th class="py-2.5 px-3 text-right sortable-th" data-sort="views">Views <span id="sort-arrow-views"></span></th>
-              <th class="py-2.5 px-3 text-right sortable-th" data-sort="likes">Likes <span id="sort-arrow-likes"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="likes">Likes / Reacts <span id="sort-arrow-likes"></span></th>
               <th class="py-2.5 px-3 text-right sortable-th" data-sort="comments">Comments <span id="sort-arrow-comments"></span></th>
-              <th class="py-2.5 px-3 text-right sortable-th" data-sort="shares">Shares <span id="sort-arrow-shares"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="shares">Shares / Reposts <span id="sort-arrow-shares"></span></th>
               <th class="py-2.5 px-3 text-right sortable-th" data-sort="engagementRate">ER % <span id="sort-arrow-engagementRate"></span></th>
               <th class="py-2.5 px-3 text-center">Action</th>
             </tr>
@@ -1569,6 +1580,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=5.5"></script>
 </body>
 </html>
