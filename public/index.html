@@ -62,14 +62,8 @@
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="leaderboards">
           Leaderboards
         </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="trends">
-          Competitor Trends
-        </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
           Cross-Platform Catalog
-        </button>
-        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="audio">
-          Audio Intelligence
         </button>
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
           Executive Reports
@@ -114,29 +108,25 @@
             <button id="btn-apply-custom-date" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:opacity-90 transition">Apply</button>
           </div>
 
-          <!-- Handle / Competitor Filter Pills (User Requirement: keep filter for handles as well) -->
-          <div class="flex items-center space-x-1 ml-2 bg-[#ffffff] border border-[#e4e4e7] p-0.5 rounded shadow-sm" id="handle-filter-bar">
-            <button class="filter-pill active handle-pill text-[11px] py-0.5 px-2 font-semibold" data-handle="all">All Handles</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="valuenetworkventures" style="color: #059669;">● VNV</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="altcarbonindia" style="color: #3b82f6;">● Alt Carbon</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="varaha.earth" style="color: #8b5cf6;" title="Inactive / Migrated to LinkedIn (May 2024)">● Varaha (Inactive IG)</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="boomitrahq" style="color: #f59e0b;">● Boomitra</button>
-            <button class="filter-pill handle-pill text-[11px] py-0.5 px-2" data-handle="southpoleglobal" style="color: #06b6d4;" title="Inactive / Migrated to LinkedIn (May 2024)">● South Pole (Inactive IG)</button>
+          <!-- Handle Filter Dropdown -->
+          <div class="flex items-center ml-2">
+            <select id="filter-handle" class="text-[11px] py-1 px-2.5 font-medium rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none focus:border-[#09090b] cursor-pointer">
+              <option value="all">All Handles (5 Entities · 796 Posts)</option>
+              <option value="valuenetworkventures">● Value Network Ventures (@valuenetworkventures · 373 posts)</option>
+              <option value="altcarbonindia">● Alt Carbon (@altcarbonindia · 41 posts)</option>
+              <option value="varaha.earth">● Varaha (@varaha.earth · 75 posts)</option>
+              <option value="boomitrahq">● Boomitra (@boomitrahq · 82 posts)</option>
+              <option value="southpoleglobal">● South Pole (@southpoleglobal · 225 posts)</option>
+            </select>
           </div>
 
-          <!-- Format Pills -->
-          <div class="flex items-center space-x-1 ml-2">
-            <button class="filter-pill active format-pill text-[11px] py-0.5 px-2.5" data-format="all">All Formats</button>
-            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="reel">Reels (With Views)</button>
-            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="image">Photos</button>
-          </div>
-
-          <!-- Audio / Song Filter Pills -->
-          <div class="flex items-center space-x-1 ml-2">
-            <button class="filter-pill active audio-pill text-[11px] py-0.5 px-2.5" data-audio="all">All Audio</button>
-            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="song">With Song</button>
-            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="trending">Trending Songs</button>
-            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="voice">No Song / Voice</button>
+          <!-- Format Dropdown -->
+          <div class="flex items-center ml-2">
+            <select id="filter-format" class="text-[11px] py-1 px-2.5 font-medium rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none focus:border-[#09090b] cursor-pointer">
+              <option value="all">All Formats</option>
+              <option value="reel">Reels (With Views)</option>
+              <option value="image">Photos Only</option>
+            </select>
           </div>
 
           <!-- Active Tag Filter Badge -->
@@ -160,47 +150,213 @@
   <!-- Main Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- KPI Summary Grid -->
-    <section>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        
+    <!-- Dynamic Platform KPI Scorecards (Swaps per Active Tab) -->
+    <section id="top-kpi-container">
+      
+      <!-- 1. Instagram Scorecard (Visible when on Instagram Benchmark) -->
+      <div id="top-kpi-dashboard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Views</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-views">124.2K</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-views">278.1K</h3>
           <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Filtered impressions</p>
         </div>
-
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Post</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-avg-views">211</h3>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-avg-views">349</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Per content item</p>
         </div>
-
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Mean ER</p>
           <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="kpi-er">3.00%</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Median: <span id="kpi-median-er">2.41%</span></p>
         </div>
-
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Audience</p>
           <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-followers">9,062</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Instagram Followers</p>
         </div>
-
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Reels Ratio</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-reels-ratio">74%</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5"><span id="kpi-reels-count">589</span> Reels / <span id="kpi-photos-count">207</span> Photos</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-reels-ratio">66%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5"><span id="kpi-reels-count">524</span> Reels / <span id="kpi-photos-count">272</span> Photos</p>
         </div>
-
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Publish Cadence</p>
           <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-cadence">0.0</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Posts / day (Peak: <span id="kpi-peak-hour">14:00</span>)</p>
         </div>
-
       </div>
+
+      <!-- 2. LinkedIn Scorecard (Visible when on LinkedIn Radar) -->
+      <div id="top-kpi-linkedin" class="hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Tracked Posts</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-top-posts">280</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">4-Month Scope</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reactions</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="li-top-reactions">19,191</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Organic Engagement</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Reactions / Post</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-top-avg">69</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">B2B amplification</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Comments</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="li-top-comments">1,162</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Executive discussions</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reposts / Shares</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="li-top-reposts">3,845</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">B2B amplification</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Talent Pool</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="li-top-employees">1,424</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Combined workforce</p>
+        </div>
+      </div>
+
+      <!-- 3. YouTube Scorecard (Visible when on YouTube Intel) -->
+      <div id="top-kpi-youtube" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Channel Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-top-lifetime-views">215.7K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Lifetime impressions</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-videos">17 Videos</h3>
+          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">365-day cadence</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1Y Release Views</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-views">17.7K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Recent video views</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-avg">1,038</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach yield</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Subscribers</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="yt-top-subs">5,450</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Aggregate audience</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Top Channel</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-channel">South Pole</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">3.8K subs · 195K views</p>
+        </div>
+      </div>
+
+      <!-- 4. Leaderboards Scorecard (Visible when on Leaderboards) -->
+      <div id="top-kpi-leaderboards" class="hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Ranked Items</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="lb-kpi-total">1,093</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Cross-platform items</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Peak Reel Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="lb-kpi-top-views">18.5K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole Global</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Peak Engagement</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="lb-kpi-top-er">14.2%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">VNV Field Story</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Peak Reactions</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="lb-kpi-top-likes">374</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Spencer Low (Varaha)</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Peak Reposts</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="lb-kpi-top-shares">26</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">South Pole COP31</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Platform Scope</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="lb-kpi-scope">Unified</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">IG + LI + YT</p>
+        </div>
+      </div>
+
+      <!-- 5. Cross-Platform Catalog Scorecard (Visible when on Catalog) -->
+      <div id="top-kpi-table" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Catalog Items</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="cat-kpi-total">1,093</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Indexed & Verified</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Instagram Posts</p>
+          <h3 class="text-xl font-bold text-[#e1306c] mt-1 mono-font" id="cat-kpi-insta">796</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">524 Reels / 272 Photos</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">LinkedIn Updates</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font" id="cat-kpi-li">280</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">4-Month Corporate Intel</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">YouTube Videos</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="cat-kpi-yt">17</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">1-Year Official Releases</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Combined Reach</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="cat-kpi-views">511.4K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Cross-Platform Views</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Tracked Entities</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="cat-kpi-entities">7</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Carbon Market Peers</p>
+        </div>
+      </div>
+
+      <!-- 6. Executive Reports Scorecard (Visible when on Reports) -->
+      <div id="top-kpi-reports" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Sector Audit Score</p>
+          <h3 class="text-xl font-bold text-[#059669] mt-1 mono-font">8.4 / 10</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">B2B Authority</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Video Dominance</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font">66.2%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">High retention format</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Verified Entities</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font">7</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Full multi-channel parity</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Reactions</p>
+          <h3 class="text-xl font-bold text-[#0a66c2] mt-1 mono-font">19.2K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">LinkedIn 4M engagement</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Channel Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font">215.7K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">YouTube impressions</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Audience</p>
+          <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font">18.5K</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Aggregated community</p>
+        </div>
+      </div>
+
     </section>
 
     <!-- VIEW 1: DASHBOARD & DEEP VISUALIZATIONS -->
@@ -440,7 +596,16 @@
           <button class="leaderboard-tab" data-tab="discussed">Most Discussed</button>
           <button class="leaderboard-tab" data-tab="amplified">Most Amplified</button>
         </div>
-        <span class="text-xs text-[#71717a] py-2">Ranked by verified metrics</span>
+        <div class="flex items-center space-x-2 py-1">
+          <label class="text-[11px] font-semibold text-[#71717a] uppercase">Platform:</label>
+          <select id="leaderboard-platform-filter" class="text-[11px] py-1 px-2.5 font-semibold rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none cursor-pointer">
+            <option value="all">All Platforms (Instagram, LinkedIn, YouTube)</option>
+            <option value="instagram">📸 Instagram</option>
+            <option value="linkedin">💼 LinkedIn</option>
+            <option value="youtube">🎥 YouTube</option>
+          </select>
+          <span class="text-xs text-[#71717a] ml-2">Ranked by verified metrics</span>
+        </div>
       </div>
 
       <div class="p-4 overflow-x-auto">
@@ -1364,6 +1529,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=7.0"></script>
+  <script src="app.js?v=8.0"></script>
 </body>
 </html>

@@ -1,9 +1,6 @@
-name: Daily Multi-Platform Telemetry Sync
+name: Multi-Platform Telemetry Sync
 
 on:
-  schedule:
-    # Runs twice daily at 00:00 and 12:00 UTC
-    - cron: '0 0,12 * * *'
   workflow_dispatch:
 
 permissions:

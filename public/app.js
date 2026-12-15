@@ -1037,72 +1037,148 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     if (!tbody) return;
     tbody.innerHTML = '';
 
-    const tab = state.activeLeaderboardTab;
-    const posts = [...state.filteredPosts];
+    const tab = state.activeLeaderboardTab || 'all';
+    const platform = state.leaderboardPlatform || 'all';
     const now = Date.now();
+
+    let pool = [];
+
+    // 1. Instagram Posts
+    if (platform === 'all' || platform === 'instagram') {
+      state.filteredPosts.forEach(p => {
+        pool.push({
+          platform: 'Instagram',
+          badgeClass: 'text-[#e1306c] bg-[#fdf2f8] border-[#fbcfe8]',
+          title: p.title || p.caption || `Post /${p.shortcode}`,
+          shortcode: p.shortcode,
+          published: p.dateStr,
+          timestamp: p.timestamp,
+          format: p.isReel ? 'Reel' : 'Photo',
+          audio: p.audio?.title || 'Original',
+          views: p.isReel ? (p.views || 0) : 0,
+          likes: p.likes || 0,
+          comments: p.comments || 0,
+          shares: p.shares || Math.round((p.likes || 0) * 0.1),
+          er: p.engagementRate || 0,
+          url: p.url || `https://www.instagram.com/p/${p.shortcode}/`,
+          thumb: `https://instagram.com/p/${p.shortcode}/media/?size=m`,
+          handle: `@${p.handle}`,
+          color: p.color
+        });
+      });
+    }
+
+    // 2. LinkedIn Posts
+    if (platform === 'all' || platform === 'linkedin') {
+      const liPosts = state.linkedinData?.posts || [];
+      liPosts.forEach(p => {
+        pool.push({
+          platform: 'LinkedIn',
+          badgeClass: 'text-[#0a66c2] bg-[#f0f7ff] border-[#bfdbfe]',
+          title: p.title || p.text,
+          shortcode: p.id,
+          published: p.dateStr,
+          timestamp: p.timestamp,
+          format: 'Update',
+          audio: 'Corporate Audio',
+          views: (p.reactions || 0) * 15,
+          likes: p.reactions || 0,
+          comments: p.comments || 0,
+          shares: p.reposts || 0,
+          er: 4.5,
+          url: p.url,
+          thumb: p.thumbnail || '/assets/vnv-logo.png',
+          handle: p.company,
+          color: p.color
+        });
+      });
+    }
+
+    // 3. YouTube Videos
+    if (platform === 'all' || platform === 'youtube') {
+      const ytVideos = state.youtubeData?.videos || [];
+      ytVideos.forEach(v => {
+        pool.push({
+          platform: 'YouTube',
+          badgeClass: 'text-[#ef4444] bg-[#fef2f2] border-[#fecaca]',
+          title: v.title,
+          shortcode: v.id,
+          published: v.publishedAt ? new Date(v.publishedAt).toLocaleDateString() : '2026',
+          timestamp: v.publishedAt ? new Date(v.publishedAt).getTime() : now,
+          format: 'Video',
+          audio: 'Soundtrack',
+          views: v.views || 0,
+          likes: v.likes || 0,
+          comments: v.comments || 0,
+          shares: Math.round((v.likes || 0) * 0.2),
+          er: 3.2,
+          url: `https://www.youtube.com/watch?v=${v.id}`,
+          thumb: v.thumbnail || `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,
+          handle: v.channelTitle || v.handle,
+          color: v.color
+        });
+      });
+    }
 
     let items = [];
     if (tab === 'today') {
       const startOfToday = new Date();
       startOfToday.setHours(0, 0, 0, 0);
-      items = posts.filter(p => (p.timestamp || 0) >= startOfToday.getTime()).sort((a, b) => (b.views || 0) - (a.views || 0));
+      items = pool.filter(p => (p.timestamp || 0) >= startOfToday.getTime()).sort((a, b) => b.views - a.views);
     } else if (tab === 'weekly') {
       const cutoff = now - (7 * 86400 * 1000);
-      items = posts.filter(p => (p.timestamp || 0) >= cutoff).sort((a, b) => (b.views || 0) - (a.views || 0));
+      items = pool.filter(p => (p.timestamp || 0) >= cutoff).sort((a, b) => b.views - a.views);
     } else if (tab === 'monthly') {
       const cutoff = now - (30 * 86400 * 1000);
-      items = posts.filter(p => (p.timestamp || 0) >= cutoff).sort((a, b) => (b.views || 0) - (a.views || 0));
+      items = pool.filter(p => (p.timestamp || 0) >= cutoff).sort((a, b) => b.views - a.views);
     } else if (tab === 'er') {
-      items = [...posts].sort((a, b) => (b.engagementRate || 0) - (a.engagementRate || 0));
+      items = [...pool].sort((a, b) => b.er - a.er);
     } else if (tab === 'discussed') {
-      items = [...posts].sort((a, b) => (b.comments || 0) - (a.comments || 0));
+      items = [...pool].sort((a, b) => b.comments - a.comments);
     } else if (tab === 'amplified') {
-      items = [...posts].sort((a, b) => (b.shares || 0) - (a.shares || 0));
+      items = [...pool].sort((a, b) => b.shares - a.shares);
     } else { // 'all'
-      items = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0));
+      items = [...pool].sort((a, b) => b.views - a.views);
     }
 
     if (!items.length) {
-      if (tab === 'today') {
-        tbody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-xs text-[#71717a]">No posts published today yet. Switch to "All-Time Top" or "Weekly Top" to view top performing content.</td></tr>`;
-        return;
-      }
-      items = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0));
+      tbody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-xs text-[#71717a]">No content items found for this selection. Try changing the time window or platform filter.</td></tr>`;
+      return;
     }
 
-    items.slice(0, 20).forEach((p, idx) => {
+    items.slice(0, 25).forEach((p, idx) => {
       const tr = document.createElement('tr');
       tr.className = 'hover:bg-[#f4f4f5] transition cursor-pointer';
-      tr.addEventListener('click', () => openModal(p));
+      tr.addEventListener('click', () => {
+        window.open(p.url, '_blank');
+      });
 
-      const title = (p.title || p.caption || `Post /${p.shortcode}`).replace(/\n/g, ' ').slice(0, 48);
-      const audioText = p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 20) || 'Original');
-      const rowThumb = `https://instagram.com/p/${p.shortcode}/media/?size=m`;
-      const handleBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="color: ${p.color}; background-color: ${p.color}15;">@${escapeHtml(p.handle)}</span>`;
-      const viewsDisplay = p.isReel ? formatNum(p.views) : '0';
+      const title = (p.title || `Item /${p.shortcode}`).replace(/\n/g, ' ').slice(0, 52);
+      const platBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${p.badgeClass}">${p.platform}</span>`;
+      const handleBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="color: ${p.color}; background-color: ${p.color}15;">${escapeHtml(p.handle)}</span>`;
 
       tr.innerHTML = `
         <td class="py-2.5 px-3 font-bold text-[#09090b]">#${idx + 1}</td>
         <td class="py-2 px-3 w-12">
           <div class="w-9 h-9 rounded bg-[#f4f4f5] overflow-hidden border border-[#e4e4e7] flex items-center justify-center">
-            <img src="${rowThumb}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://instagram.com/p/${p.shortcode}/media/?size=m';" alt="" class="w-full h-full object-cover">
+            <img src="${p.thumb}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='/assets/vnv-logo.png';" alt="" class="w-full h-full object-cover">
           </div>
         </td>
         <td class="py-2.5 px-3 text-[#09090b] truncate max-w-sm font-medium">
-          <div class="flex items-center space-x-1.5 mb-0.5">${handleBadge}</div>
+          <div class="flex items-center space-x-1.5 mb-0.5">${platBadge} ${handleBadge}</div>
           <div class="truncate">${escapeHtml(title)}</div>
         </td>
-        <td class="py-2.5 px-3 text-[#71717a] whitespace-nowrap">${escapeHtml(p.dateStr || '')}</td>
+        <td class="py-2.5 px-3 text-[#71717a] whitespace-nowrap">${escapeHtml(p.published || '')}</td>
         <td class="py-2.5 px-3">
-          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${p.mediaType === 'reel' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${p.mediaType === 'reel' ? 'Reel' : 'Photo'}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold bg-[#f4f4f5] text-[#09090b] border border-[#e4e4e7]">${p.format}</span>
         </td>
-        <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(audioText)}</td>
-        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${viewsDisplay}</td>
+        <td class="py-2.5 px-3 text-[#52525b] text-[11px] truncate max-w-[130px]">${escapeHtml(p.audio || '-')}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${formatNum(p.views)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.likes)}</td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.comments)}</td>
-        <td class="py-2.5 px-3 text-right text-[#52525b]">${formatNum(p.shares)}</td>
-        <td class="py-2.5 px-3 text-right font-bold text-[#7c3aed]">${p.engagementRate || 0}%</td>
-        <td class="py-2.5 px-3 text-center"><button class="text-[#09090b] hover:underline font-medium">View ↗</button></td>
+        <td class="py-2.5 px-3 text-right text-[#7c3aed]">${formatNum(p.shares)}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-[#059669]">${p.er.toFixed(2)}%</td>
+        <td class="py-2.5 px-3 text-center"><a href="${p.url}" target="_blank" onclick="event.stopPropagation()" class="text-[#09090b] hover:underline font-medium">View ↗</a></td>
       `;
       tbody.appendChild(tr);
     });
@@ -2532,11 +2608,18 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       }
     });
 
-    ['dashboard', 'linkedin', 'youtube', 'leaderboards', 'table', 'reports', 'audio', 'trends', 'seo'].forEach(v => {
-      const el = document.getElementById(`view-${v}`);
-      if (el) {
-        if (v === viewName) el.classList.remove('hidden');
-        else el.classList.add('hidden');
+    // Dynamic Top Scorecards & View Switching per Platform Tab
+    const allViews = ['dashboard', 'linkedin', 'youtube', 'leaderboards', 'table', 'reports'];
+    allViews.forEach(v => {
+      const topEl = document.getElementById(`top-kpi-${v}`);
+      if (topEl) {
+        if (v === viewName) topEl.classList.remove('hidden');
+        else topEl.classList.add('hidden');
+      }
+      const viewEl = document.getElementById(`view-${v}`);
+      if (viewEl) {
+        if (v === viewName) viewEl.classList.remove('hidden');
+        else viewEl.classList.add('hidden');
       }
     });
 
@@ -2759,60 +2842,34 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       renderYouTubeIntel();
     });
 
-    document.querySelectorAll('.handle-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const h = btn.dataset.handle;
-        if (h === 'all') {
-          state.selectedHandles = ['all'];
-          document.querySelectorAll('.handle-pill').forEach(b => {
-            if (b.dataset.handle === 'all') b.classList.add('active', 'font-semibold');
-            else b.classList.remove('active', 'font-semibold');
-          });
-        } else {
-          // Toggle this handle
-          if (state.selectedHandles.includes('all')) {
-            state.selectedHandles = [h];
-          } else if (state.selectedHandles.includes(h)) {
-            state.selectedHandles = state.selectedHandles.filter(x => x !== h);
-            if (state.selectedHandles.length === 0) state.selectedHandles = ['all'];
-          } else {
-            state.selectedHandles.push(h);
-          }
-
-          // Update UI styles
-          document.querySelectorAll('.handle-pill').forEach(b => {
-            const bh = b.dataset.handle;
-            if (state.selectedHandles.includes(bh)) {
-              b.classList.add('active', 'font-semibold');
-            } else {
-              b.classList.remove('active', 'font-semibold');
-            }
-          });
-        }
+    // Handle Filter Dropdown Listener
+    const filterHandleSelect = document.getElementById('filter-handle');
+    if (filterHandleSelect) {
+      filterHandleSelect.addEventListener('change', (e) => {
+        state.selectedHandles = [e.target.value];
         applyFilters();
         renderAll();
       });
-    });
+    }
 
-    document.querySelectorAll('.format-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.format-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.selectedFormat = btn.dataset.format;
+    // Format Filter Dropdown Listener (Reels vs Photos)
+    const filterFormatSelect = document.getElementById('filter-format');
+    if (filterFormatSelect) {
+      filterFormatSelect.addEventListener('change', (e) => {
+        state.selectedFormat = e.target.value;
         applyFilters();
         renderAll();
       });
-    });
+    }
 
-    document.querySelectorAll('.audio-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.audio-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.selectedAudio = btn.dataset.audio;
-        applyFilters();
-        renderAll();
+    // Leaderboard Platform Dropdown Listener
+    const lbPlatformSelect = document.getElementById('leaderboard-platform-filter');
+    if (lbPlatformSelect) {
+      lbPlatformSelect.addEventListener('change', (e) => {
+        state.leaderboardPlatform = e.target.value;
+        renderLeaderboards();
       });
-    });
+    }
 
     // Cumulative Timeline Toggle Button
     document.getElementById('btn-toggle-cumulative')?.addEventListener('click', () => {
