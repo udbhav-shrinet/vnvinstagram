@@ -3,7 +3,7 @@
     "value-network-ventures": {
       "name": "Value Network Ventures",
       "color": "#059669",
-      "followers": 11106,
+      "followers": 11307,
       "employees": 100,
       "headquarters": "Bengaluru, India",
       "industry": "Environmental Services & Carbon Advisory",
@@ -200,8 +200,8 @@
     "varaha-carbontech": {
       "name": "Varaha",
       "color": "#8b5cf6",
-      "followers": 39843,
-      "employees": 258,
+      "followers": 41187,
+      "employees": 260,
       "headquarters": "Gurugram, India",
       "industry": "Nature-Based Solutions & Biochar",
       "posts": [
@@ -258,8 +258,8 @@
     "boomitra": {
       "name": "Boomitra",
       "color": "#f59e0b",
-      "followers": 21739,
-      "employees": 43,
+      "followers": 21450,
+      "employees": 85,
       "headquarters": "San Mateo, CA & Bengaluru",
       "industry": "AI Satellite Soil Carbon MRV",
       "posts": [
@@ -332,8 +332,8 @@
     "maticarbon": {
       "name": "Mati Carbon",
       "color": "#ec4899",
-      "followers": 12879,
-      "employees": 101,
+      "followers": 12919,
+      "employees": 77,
       "headquarters": "Houston, TX & Bengaluru",
       "industry": "Enhanced Rock Weathering for Smallholders",
       "posts": [
@@ -406,8 +406,8 @@
     "ecosecurities": {
       "name": "EcoSecurities",
       "color": "#10b981",
-      "followers": 23401,
-      "employees": 279,
+      "followers": 23403,
+      "employees": 266,
       "headquarters": "Geneva, Switzerland",
       "industry": "Global Carbon Asset Development & Article 6",
       "posts": [
@@ -496,8 +496,8 @@
     "south-pole-global": {
       "name": "South Pole",
       "color": "#06b6d4",
-      "followers": 166795,
-      "employees": 590,
+      "followers": 166939,
+      "employees": 589,
       "headquarters": "Zurich, Switzerland",
       "industry": "Global Carbon Asset Developer & Climate Consultancy",
       "posts": [
@@ -585,6 +585,86 @@
     }
   },
   "posts": [
+    {
+      "id": "7537156817861222400",
+      "company": "Varaha",
+      "slug": "varaha-carbontech",
+      "color": "#8b5cf6",
+      "date": "2026-12-11",
+      "text": "Can carbon markets pay farmers fairly while delivering climate outcomes buyers can trust? At the 4th ThinkAg Harvesting Tomorrow Summit (THTS) 2026, Oshin Katulkar Head of Growth at Varaha, joined a panel discussion on making carbon markets work for smallholders.",
+      "reactions": 115,
+      "comments": 1,
+      "reposts": 9,
+      "type": "Industry Summit",
+      "url": "https://www.linkedin.com/posts/varaha-carbontech_thts2026-thinkag-carbonmarkets-activity-7537156817861222400-9tg3",
+      "timestamp": 1796947200000,
+      "dateStr": "Dec 11, 2026",
+      "totalEngagements": 125
+    },
+    {
+      "id": "7536791084782387200",
+      "company": "Varaha",
+      "slug": "varaha-carbontech",
+      "color": "#8b5cf6",
+      "date": "2026-12-10",
+      "text": "A scalable way to cut methane emissions from rice. At the Google DeepMind Accelerator: AI for the Planet Demo Day in Singapore, Madhur Jain and Kiran G showcased our dual validation dMRV system: field sensors + L-band radar satellite data.",
+      "reactions": 111,
+      "comments": 1,
+      "reposts": 16,
+      "type": "Google DeepMind Demo Day",
+      "url": "https://www.linkedin.com/posts/varaha-carbontech_aifortheplanet-climatetech-carbonremoval-activity-7536791084782387200-Tcrx",
+      "timestamp": 1796860800000,
+      "dateStr": "Dec 10, 2026",
+      "totalEngagements": 128
+    },
+    {
+      "id": "7536770006110445568",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-12-10",
+      "text": "Buying carbon credits the way you procure energy gives your board a budget it can plan around. At S&P Global Carbon Markets Conference in Paris, 35 buyers joined our Carbon Procurement Lab to build and stress-test three-year portfolios.",
+      "reactions": 34,
+      "comments": 3,
+      "reposts": 5,
+      "type": "Procurement Lab",
+      "url": "https://www.linkedin.com/posts/south-pole-global_buying-carbon-credits-the-way-you-procure-activity-7536770006110445568-wjcU",
+      "timestamp": 1796860800000,
+      "dateStr": "Dec 10, 2026",
+      "totalEngagements": 42
+    },
+    {
+      "id": "7536730585822552064",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-12-10",
+      "text": "Your 2027 carbon credits could have a buyer before they are issued. Corporate and sovereign buyers are planning their carbon credit procurement years in advance through spot, forward offtake, and multi-year offtake structures.",
+      "reactions": 118,
+      "comments": 8,
+      "reposts": 14,
+      "type": "Offtake Framework",
+      "url": "https://www.linkedin.com/posts/south-pole-global_your-2027-carbon-credits-could-have-a-buyer-activity-7536730585822552064-JhOP",
+      "timestamp": 1796860800000,
+      "dateStr": "Dec 10, 2026",
+      "totalEngagements": 140
+    },
+    {
+      "id": "7536347622429782016",
+      "company": "Varaha",
+      "slug": "varaha-carbontech",
+      "color": "#8b5cf6",
+      "date": "2026-12-09",
+      "text": "Every winter across India's cotton belt, stalks left after harvest are burned. In this year's drought in Vidarbha, cotton farmers who applied biochar retained crucial soil moisture and saw crop yields increase, while permanently storing carbon.",
+      "reactions": 218,
+      "comments": 6,
+      "reposts": 19,
+      "type": "Biochar Impact",
+      "url": "https://www.linkedin.com/posts/varaha-carbontech_varaha-biochar-cotton-activity-7536347622429782016-t3qU",
+      "timestamp": 1796774400000,
+      "dateStr": "Dec 09, 2026",
+      "totalEngagements": 243
+    },
     {
       "id": "7532019704723308544",
       "date": "2026-12-04",
@@ -682,6 +762,22 @@
       "totalEngagements": 139
     },
     {
+      "id": "7534600000000000001",
+      "company": "EcoSecurities",
+      "slug": "ecosecurities",
+      "color": "#10b981",
+      "date": "2026-12-03",
+      "text": "New on LinkedIn from EcoSecurities: No deal in Antalya, but real progress on implementation. COP31 T\u00fcrkiye ended without a cover decision, but Article 6 deals are signing and buyers are paying for ITMOs. Pedro Carvalho breaks down what this means.",
+      "reactions": 6,
+      "comments": 1,
+      "reposts": 2,
+      "type": "COP31 Analysis",
+      "url": "https://www.linkedin.com/pulse/deal-antalya-real-progress-implementation-ecosecurities-ildde",
+      "timestamp": 1796256000000,
+      "dateStr": "Dec 03, 2026",
+      "totalEngagements": 9
+    },
+    {
       "id": "7533879555158220800",
       "date": "2026-12-02",
       "text": "Looking to buy carbon removal credits that last 1,000+ years? Agnishesh, our biochar generated from village Kon-Tiki kilns across India, has now issued 226,656 verified credits since 2023. High durability, verified community benefits.",
@@ -714,6 +810,22 @@
       "totalEngagements": 50
     },
     {
+      "id": "7534500000000000002",
+      "company": "EcoSecurities",
+      "slug": "ecosecurities",
+      "color": "#10b981",
+      "date": "2026-12-02",
+      "text": "Great to have our CTO Pablo Fernandez in Amman for the second Article 6 project development workshop with Ministry of Environment Jordan and GGGI Jordan under the Carbon Transaction Facility Readiness Project.",
+      "reactions": 8,
+      "comments": 0,
+      "reposts": 1,
+      "type": "Jordan Article 6",
+      "url": "https://www.linkedin.com/company/ecosecurities",
+      "timestamp": 1796169600000,
+      "dateStr": "Dec 02, 2026",
+      "totalEngagements": 9
+    },
+    {
       "id": "7533502004082618368",
       "date": "2026-12-01",
       "text": "Meet the women who are growing more than just trees. Out in the fields, women like Sapna are embracing technology to make their work count. Using a mobile app, they record, map, and track the trees they plant and nurture, creating digital records that help verify their contribution. #CarbonMeasurement #CarbonCredits #Agroforestry #MRV #dMRV",
@@ -744,6 +856,22 @@
       "slug": "boomitra",
       "color": "#f59e0b",
       "totalEngagements": 61
+    },
+    {
+      "id": "7533161983378927616",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-30",
+      "text": "eAgronom's Sustainable Farming in Central and Eastern Europe project has secured its second issuance of Verra-certified soil carbon credits: 62,420 VCUs for the 2023/2024 season. First European project under Verra VM0042 to reach a 2nd issuance.",
+      "reactions": 93,
+      "comments": 4,
+      "reposts": 11,
+      "type": "Verra VM0042 Issuance",
+      "url": "https://www.linkedin.com/posts/south-pole-global_a-continued-issuance-is-what-gives-corporate-activity-7533161983378927616--JFe",
+      "timestamp": 1795996800000,
+      "dateStr": "Nov 30, 2026",
+      "totalEngagements": 108
     },
     {
       "id": "7532698322487181312",
@@ -842,6 +970,22 @@
       "totalEngagements": 137
     },
     {
+      "id": "7529606807393202177",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-20",
+      "text": "How does Article 6 finance support high-quality projects on the ground? At COP31, Carbonsink and EUI hosted researchers and policy experts at the Italian Pavilion exploring sovereign Article 6 commitments and Italy's bilateral framework.",
+      "reactions": 50,
+      "comments": 0,
+      "reposts": 8,
+      "type": "Article 6 Delivery",
+      "url": "https://www.linkedin.com/posts/south-pole-global_cop31-activity-7529606807393202177-7p35",
+      "timestamp": 1795132800000,
+      "dateStr": "Nov 20, 2026",
+      "totalEngagements": 58
+    },
+    {
       "id": "7529075833634852864",
       "date": "2026-11-19",
       "text": "A significant milestone for blue carbon and mangrove restoration in Indonesia. At COP31 T\u00fcrkiye, VNV and the Ministry of Marine Affairs and Fisheries formally signed a Joint Statement to advance the Ibu Bakau Community-Powered Mangrove Afforestation Project across 2,422.07 hectares in six provinces, potentially delivering 2.09M tCO2e over 30 years.",
@@ -856,6 +1000,22 @@
       "slug": "value-network-ventures",
       "color": "#059669",
       "totalEngagements": 96
+    },
+    {
+      "id": "7532049182391000001",
+      "company": "Alt Carbon",
+      "slug": "alt-carbon",
+      "color": "#3b82f6",
+      "date": "2026-11-19",
+      "text": "We\u2019re hiring two video editors at Alt Carbon (Indian Institute of Science campus, Bengaluru). Our video work is growing fast: social-first content, launch films and more. We need two people to help bring our enhanced rock weathering science to life.",
+      "reactions": 19,
+      "comments": 2,
+      "reposts": 4,
+      "type": "Talent & Growth",
+      "url": "https://www.linkedin.com/company/alt-carbon",
+      "timestamp": 1795046400000,
+      "dateStr": "Nov 19, 2026",
+      "totalEngagements": 25
     },
     {
       "id": "7528751801798463489",
@@ -874,6 +1034,22 @@
       "totalEngagements": 102
     },
     {
+      "id": "7528790034284695553",
+      "company": "Boomitra",
+      "slug": "boomitra",
+      "color": "#f59e0b",
+      "date": "2026-11-18",
+      "text": "We\u2019re proud to partner with Commercial Bank International (CBI) to give their clients a way to take climate action through everyday banking. CBI monthly statements now feature carbon footprint reports and direct access to Boomitra\u2019s verified soil credits.",
+      "reactions": 21,
+      "comments": 0,
+      "reposts": 5,
+      "type": "Banking Partnership",
+      "url": "https://www.linkedin.com/posts/boomitra_soilcarbon-carbonremoval-sustainablefinance-activity-7528790034284695553-zPW3",
+      "timestamp": 1794960000000,
+      "dateStr": "Nov 18, 2026",
+      "totalEngagements": 26
+    },
+    {
       "id": "7528404370036613120",
       "date": "2026-11-17",
       "text": "Nature finance depends on translating environmental and community value into credible, measurable opportunities. Sandeep Roy Choudhury joined a panel at Thailand Pavilion during COP31 on 'From Forest to Finance: Unlocking Nature's Value through Technology, Trust and Financial Innovation' with ADB and KASIKORNBANK.",
@@ -888,6 +1064,22 @@
       "slug": "value-network-ventures",
       "color": "#059669",
       "totalEngagements": 34
+    },
+    {
+      "id": "7528472082154692608",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-17",
+      "text": "One year from CORSIA Phase I compliance deadline: South Pole secured a formal Letter of Authorisation from the Government of Malawi for the Chitetezo Mbaula Cookstoves project under Article 6.2, meeting ICVCM Core Carbon Principles.",
+      "reactions": 69,
+      "comments": 0,
+      "reposts": 9,
+      "type": "CORSIA LoA Accord",
+      "url": "https://www.linkedin.com/posts/south-pole-global_cop31-activity-7528472082154692608-GdTq",
+      "timestamp": 1794873600000,
+      "dateStr": "Nov 17, 2026",
+      "totalEngagements": 78
     },
     {
       "id": "7528110099152916483",
@@ -922,6 +1114,22 @@
       "totalEngagements": 194
     },
     {
+      "id": "7527000158899851264",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-13",
+      "text": "How do host countries move from Article 6 readiness to transactions? At COP31, South Pole and the Government of Malawi brought supply and demand governments together with leaders from Burkina Faso, Chile, Tanzania, Sweden, and Norway.",
+      "reactions": 59,
+      "comments": 3,
+      "reposts": 7,
+      "type": "Ministerial Dialogue",
+      "url": "https://www.linkedin.com/posts/south-pole-global_cop31-activity-7527000158899851264-J8GZ",
+      "timestamp": 1794528000000,
+      "dateStr": "Nov 13, 2026",
+      "totalEngagements": 69
+    },
+    {
       "id": "7526572287932796928",
       "date": "2026-11-12",
       "text": "Expanding basalt geochemical testing across Eastern India. Our in-house soil geochemistry laboratory in Siliguri has processed over 4,000 core samples to track weathering dissolution kinetics and cation runoff with 99% scientific precision.",
@@ -954,6 +1162,86 @@
       "totalEngagements": 350
     },
     {
+      "id": "7526257878828105728",
+      "company": "Mati Carbon",
+      "slug": "maticarbon",
+      "color": "#ec4899",
+      "date": "2026-11-11",
+      "text": "Today at COP31 T\u00fcrkiye in Antalya, MATI signed an MoU with the International Institute of Tropical Agriculture (IITA), a CGIAR organisation, establishing a 5-year collaboration to deploy rock dust across African farming systems.",
+      "reactions": 55,
+      "comments": 2,
+      "reposts": 8,
+      "type": "IITA CGIAR Accord",
+      "url": "https://www.linkedin.com/posts/maticarbon_today-at-cop31-t%C3%BCrkiye-in-antalya-mati-signed-activity-7526257878828105728-kWnk",
+      "timestamp": 1794355200000,
+      "dateStr": "Nov 11, 2026",
+      "totalEngagements": 65
+    },
+    {
+      "id": "7526000000000000003",
+      "company": "EcoSecurities",
+      "slug": "ecosecurities",
+      "color": "#10b981",
+      "date": "2026-11-11",
+      "text": "Carbon finance: the catalyst climate finance needs at COP31. Simon Retallack, CEO of EcoSecurities, on how predictable carbon revenue under Article 6 can back guarantees and blended finance structures across Africa and Asia.",
+      "reactions": 22,
+      "comments": 2,
+      "reposts": 5,
+      "type": "CEO Column",
+      "url": "https://www.linkedin.com/pulse/carbon-finance-catalyst-climate-needs-cop31-ecosecurities-fsvoe",
+      "timestamp": 1794355200000,
+      "dateStr": "Nov 11, 2026",
+      "totalEngagements": 29
+    },
+    {
+      "id": "7525920686385692673",
+      "company": "Boomitra",
+      "slug": "boomitra",
+      "color": "#f59e0b",
+      "date": "2026-11-10",
+      "text": "2.6 million soil carbon credits. Sold and delivered. Boomitra has completed the delivery of 2.6M soil carbon credits from our Northern Mexico Grassland Restoration Project. At least 75% of gross revenue goes directly to participating ranchers.",
+      "reactions": 128,
+      "comments": 17,
+      "reposts": 24,
+      "type": "2.6M Credit Delivery",
+      "url": "https://www.linkedin.com/posts/boomitra_soilcarbon-carbonremoval-regenerativeagriculture-activity-7525920686385692673-T0BW",
+      "timestamp": 1794268800000,
+      "dateStr": "Nov 10, 2026",
+      "totalEngagements": 169
+    },
+    {
+      "id": "7523762996805033984",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-04",
+      "text": "The frameworks for Article 6 and J-REDD+ are in place. The transactions aren't. South Pole delegation at COP31 working with host governments and buyers to structure bilateral ITMOs and unlock international climate finance.",
+      "reactions": 72,
+      "comments": 0,
+      "reposts": 11,
+      "type": "COP31 Strategy",
+      "url": "https://www.linkedin.com/posts/south-pole-global_cop31-activity-7523762996805033984-q9vs",
+      "timestamp": 1793750400000,
+      "dateStr": "Nov 04, 2026",
+      "totalEngagements": 83
+    },
+    {
+      "id": "7530129038291000002",
+      "company": "Alt Carbon",
+      "slug": "alt-carbon",
+      "color": "#3b82f6",
+      "date": "2026-10-30",
+      "text": "In 2004, India\u2019s official count said Sariska Tiger Reserve in Rajasthan had 16-18 tigers. But visitors had not seen one in months. Alter Magazine Issue #7 examines the history of conservation, ecology, and what true ecological revivals require.",
+      "reactions": 56,
+      "comments": 2,
+      "reposts": 7,
+      "type": "Alter Magazine",
+      "url": "https://www.linkedin.com/company/alt-carbon",
+      "timestamp": 1793318400000,
+      "dateStr": "Oct 30, 2026",
+      "totalEngagements": 65
+    },
+    {
       "id": "7520865781526687744",
       "date": "2026-10-27",
       "text": "VNV will be at COP31 T\u00fcrkiye in Antalya, from 11 to 18 November 2026, joining global dialogues shaping high-integrity climate action, equitable carbon finance, and community-driven adaptation. Connect with our leadership team on the ground.",
@@ -984,6 +1272,22 @@
       "slug": "varaha-carbontech",
       "color": "#8b5cf6",
       "totalEngagements": 169
+    },
+    {
+      "id": "7518905661179510784",
+      "company": "Value Network Ventures",
+      "slug": "value-network-ventures",
+      "color": "#059669",
+      "date": "2026-10-22",
+      "text": "'Earlier, we kept trees for shade. Now, it's for income.' Farmer Sumit Rana is part of our Saharanpur Agroforestry Initiative across the Saharanpur region, developed by VNV with TERI, the UP Forest Dept and local FPOs. As trees grow, the carbon absorbed is independently verified.",
+      "reactions": 42,
+      "comments": 2,
+      "reposts": 6,
+      "type": "Farmer Stories",
+      "url": "https://www.linkedin.com/posts/value-network-ventures_agroforestry-farmerstories-climateresilience-activity-7518905661179510784-dtPp",
+      "timestamp": 1792627200000,
+      "dateStr": "Oct 22, 2026",
+      "totalEngagements": 50
     },
     {
       "id": "7518567172063813632",
@@ -1050,6 +1354,38 @@
       "totalEngagements": 253
     },
     {
+      "id": "7512857780668551168",
+      "company": "Value Network Ventures",
+      "slug": "value-network-ventures",
+      "color": "#059669",
+      "date": "2026-10-05",
+      "text": "What if growing trees could also help farmers earn? That\u2019s the idea behind our Saharanpur Agroforestry Initiative. By bringing agroforestry and carbon finance together, the project creates an additional income opportunity for farmers growing trees alongside their crops. Today, thousands of farming families are part of the journey.",
+      "reactions": 36,
+      "comments": 1,
+      "reposts": 5,
+      "type": "Agroforestry Income",
+      "url": "https://www.linkedin.com/posts/value-network-ventures_carboncredits-incomeinitiative-agroforestry-activity-7512857780668551168-4yop",
+      "timestamp": 1791158400000,
+      "dateStr": "Oct 05, 2026",
+      "totalEngagements": 42
+    },
+    {
+      "id": "7527192837192000003",
+      "company": "Alt Carbon",
+      "slug": "alt-carbon",
+      "color": "#3b82f6",
+      "date": "2026-09-30",
+      "text": "Alt Open House is back. We opened up our lab at Indian Institute of Science (IISc) to folks interested in enhanced rock weathering, geochemical soil sensors, and basalt mineralisation. Thank you to everyone who joined!",
+      "reactions": 54,
+      "comments": 2,
+      "reposts": 6,
+      "type": "IISc Open House",
+      "url": "https://www.linkedin.com/company/alt-carbon",
+      "timestamp": 1790726400000,
+      "dateStr": "Sep 30, 2026",
+      "totalEngagements": 62
+    },
+    {
       "id": "7510719102492094464",
       "date": "2026-09-24",
       "text": "At New York Climate Week (NYCW2026), MATI co-hosted frontline farmer dialogues with Clarmondial and The Schmidt Family Foundation. Regenerative agriculture alone cannot de-risk corporate supply chains without durable mineral weathering solutions.",
@@ -1082,6 +1418,54 @@
       "totalEngagements": 373
     },
     {
+      "id": "7524918273619000004",
+      "company": "Alt Carbon",
+      "slug": "alt-carbon",
+      "color": "#3b82f6",
+      "date": "2026-09-16",
+      "text": "Building a climate brand from scratch: from running a 750+ person conference across Bangalore & Darjeeling to launching our first field MRV protocols and brand book in ~18 months.",
+      "reactions": 152,
+      "comments": 6,
+      "reposts": 14,
+      "type": "Brand & Culture",
+      "url": "https://www.linkedin.com/company/alt-carbon",
+      "timestamp": 1789516800000,
+      "dateStr": "Sep 16, 2026",
+      "totalEngagements": 172
+    },
+    {
+      "id": "7500820073960484864",
+      "company": "Mati Carbon",
+      "slug": "maticarbon",
+      "color": "#ec4899",
+      "date": "2026-09-02",
+      "text": "The Alliance of Bioversity International and CIAT signs a five-year agreement with MATI on enhanced rock weathering in smallholder farming systems across tropical environments. Announced at the Africa Food Systems Forum in Kigali.",
+      "reactions": 57,
+      "comments": 1,
+      "reposts": 7,
+      "type": "Bioversity & CIAT MoU",
+      "url": "https://www.linkedin.com/posts/maticarbon_mati-x-the-alliance-of-bioversity-international-activity-7500820073960484864-4-9Q",
+      "timestamp": 1788307200000,
+      "dateStr": "Sep 02, 2026",
+      "totalEngagements": 65
+    },
+    {
+      "id": "7488162493941342208",
+      "company": "Value Network Ventures",
+      "slug": "value-network-ventures",
+      "color": "#059669",
+      "date": "2026-07-29",
+      "text": "In the Sundarbans, biodiversity conservation and climate adaptation are inseparable. Our mangrove afforestation work in the Sundarbans spans over 1,200 hectares of mangrove restoration and has generated employment for more than 21,000 people across the delta.",
+      "reactions": 74,
+      "comments": 4,
+      "reposts": 12,
+      "type": "Sundarbans Blue Carbon",
+      "url": "https://www.linkedin.com/posts/value-network-ventures_internationaltigerday-tigerconservation-activity-7488162493941342208-DB-J",
+      "timestamp": 1785283200000,
+      "dateStr": "Jul 29, 2026",
+      "totalEngagements": 90
+    },
+    {
       "id": "7471088706276405248",
       "date": "2026-06-12",
       "text": "Microsoft has purchased 36,920 tonnes of carbon dioxide removal from Alt Carbon, marking Microsoft's first Enhanced Rock Weathering (ERW) agreement in Asia. Credits will come from the Darjeeling Revival Project deployed across tea estates and farmlands.",
@@ -1102,6 +1486,6 @@
   "meta": {
     "scope": "Past 4 Months (Aug 14 - Dec 14, 2026)",
     "totalPosts": 32,
-    "lastUpdated": "2026-12-14T11:33:01.745421+00:00"
+    "lastUpdated": "2026-12-15T05:41:28.004519+00:00"
   }
 }

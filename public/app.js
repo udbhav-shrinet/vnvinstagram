@@ -57,10 +57,10 @@
   async function loadData() {
     try {
       const [instaRes, trendsRes, liRes, ytRes] = await Promise.all([
-        fetch('./data/instagram.json?v=5.5'),
-        fetch('./data/trends.json?v=5.5').catch(() => ({ ok: false })),
-        fetch('./data/linkedin.json?v=5.5').catch(() => ({ ok: false })),
-        fetch('./data/youtube.json?v=5.5').catch(() => ({ ok: false }))
+        fetch('./data/instagram.json?v=7.0'),
+        fetch('./data/trends.json?v=7.0').catch(() => ({ ok: false })),
+        fetch('./data/linkedin.json?v=7.0').catch(() => ({ ok: false })),
+        fetch('./data/youtube.json?v=7.0').catch(() => ({ ok: false }))
       ]);
 
       if (instaRes.ok) {
@@ -1117,36 +1117,107 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     tbody.innerHTML = '';
 
     // Ingest and normalize cross-platform items
+    // Ingest and normalize cross-platform items
     const platform = state.catalogPlatform || 'all';
     let combinedItems = [];
 
-    // 1. Instagram Posts (Strictly VNV Instagram only)
-    state.filteredPosts.forEach(p => {
-      const isReelPost = Boolean(p.isReel || p.type === 'Reel' || p.mediaType === 'reel');
-      combinedItems.push({
-        platform: 'Instagram',
-        platformBadge: '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-pink-50 text-pink-700 border border-pink-200">Instagram</span>',
-        handle: p.handle || 'valuenetworkventures',
-        brandName: p.brandName || 'Value Network Ventures',
-        color: p.color || '#059669',
-        title: p.title || p.caption,
-        fullText: p.fullCaption || p.caption,
-        timestamp: p.timestamp,
-        dateStr: p.dateStr,
-        timeStr: p.timeStr || '',
-        format: isReelPost ? 'Reel' : 'Photo',
-        formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${isReelPost ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${isReelPost ? 'Reel' : 'Photo'}</span>`,
-        audioText: p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 22) || 'Original'),
-        views: isReelPost ? (p.views || 0) : 0,
-        likes: p.likes || 0,
-        comments: p.comments || 0,
-        shares: p.shares || 0,
-        er: p.engagementRate || 0,
-        thumbnail: p.thumbnail || '/assets/vnv-logo.png',
-        url: p.url || `https://www.instagram.com/p/${p.shortcode}/`,
-        rawPost: p
+    // 1. Instagram Posts
+    if (platform === 'all' || platform === 'instagram') {
+      state.filteredPosts.forEach(p => {
+        const isReelPost = Boolean(p.isReel || p.type === 'Reel' || p.mediaType === 'reel');
+        combinedItems.push({
+          platform: 'Instagram',
+          platformBadge: '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-pink-50 text-pink-700 border border-pink-200">Instagram</span>',
+          handle: p.handle || 'valuenetworkventures',
+          brandName: p.brandName || p.handle || 'Value Network Ventures',
+          color: p.color || '#059669',
+          title: p.title || p.caption,
+          fullText: p.fullCaption || p.caption,
+          timestamp: p.timestamp,
+          dateStr: p.dateStr,
+          timeStr: p.timeStr || '',
+          format: isReelPost ? 'Reel' : (p.type === 'Carousel' ? 'Carousel' : 'Photo'),
+          formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${isReelPost ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-gray-100 text-[#71717a]'}">${isReelPost ? 'Reel' : (p.type === 'Carousel' ? 'Carousel' : 'Photo')}</span>`,
+          audioText: p.audio?.is_trending ? 'Trending Song' : (p.audio?.title?.slice(0, 22) || 'Original'),
+          views: isReelPost ? (p.views || 0) : 0,
+          likes: p.likes || 0,
+          comments: p.comments || 0,
+          shares: p.shares || 0,
+          er: p.engagementRate || 0,
+          thumbnail: p.thumbnail || `https://instagram.com/p/${p.shortcode}/media/?size=m`,
+          url: p.url || `https://www.instagram.com/p/${p.shortcode}/`,
+          rawPost: p
+        });
       });
-    });
+    }
+
+    // 2. LinkedIn Corporate Posts
+    if ((platform === 'all' || platform === 'linkedin') && state.linkedinData) {
+      (state.linkedinData.posts || []).forEach(lp => {
+        if (!state.selectedHandles.includes('all')) {
+          const match = state.selectedHandles.some(h => lp.slug.includes(h) || h.includes(lp.slug));
+          if (!match && state.selectedHandles.length > 0) return;
+        }
+
+        combinedItems.push({
+          platform: 'LinkedIn',
+          platformBadge: '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">LinkedIn</span>',
+          handle: lp.slug,
+          brandName: lp.company,
+          color: lp.color || '#0a66c2',
+          title: lp.text?.split('\n')[0]?.slice(0, 80) || `LinkedIn Update by ${lp.company}`,
+          fullText: lp.text,
+          timestamp: lp.timestamp,
+          dateStr: lp.dateStr,
+          timeStr: '',
+          format: lp.type || 'Post',
+          formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(lp.type || 'Post')}</span>`,
+          audioText: 'Corporate Feed',
+          views: 0,
+          likes: lp.reactions || 0,
+          comments: lp.comments || 0,
+          shares: lp.reposts || 0,
+          er: lp.reactions && lp.company ? parseFloat(((lp.reactions / (state.linkedinData.companies[lp.slug]?.followers || 10000)) * 100).toFixed(2)) : 0,
+          thumbnail: lp.thumbnail || '/assets/vnv-logo.png',
+          url: lp.url,
+          rawPost: lp
+        });
+      });
+    }
+
+    // 3. YouTube Uploads
+    if ((platform === 'all' || platform === 'youtube') && state.youtubeData) {
+      (state.youtubeData.videos || []).forEach(yv => {
+        if (!state.selectedHandles.includes('all')) {
+          const match = state.selectedHandles.some(h => yv.handle.includes(h) || h.includes(yv.handle));
+          if (!match && state.selectedHandles.length > 0) return;
+        }
+
+        combinedItems.push({
+          platform: 'YouTube',
+          platformBadge: '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">YouTube</span>',
+          handle: yv.handle,
+          brandName: yv.channelTitle,
+          color: yv.color || '#ef4444',
+          title: yv.title,
+          fullText: yv.description,
+          timestamp: yv.timestamp,
+          dateStr: yv.dateStr,
+          timeStr: yv.timeStr || '',
+          format: `Video (${yv.durationFormatted})`,
+          formatBadge: `<span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold bg-rose-50 text-rose-700 border border-rose-200">Video</span>`,
+          audioText: 'Soundtrack',
+          views: yv.views || 0,
+          likes: yv.likes || 0,
+          comments: yv.comments || 0,
+          shares: 0,
+          er: yv.views ? parseFloat((((yv.likes + yv.comments) / yv.views) * 100).toFixed(2)) : 0,
+          thumbnail: yv.thumbnail,
+          url: yv.url,
+          rawPost: yv
+        });
+      });
+    }
 
     totalCountEl.textContent = combinedItems.length.toLocaleString();
 
@@ -2276,8 +2347,9 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       const viewsMap = {};
       const colorMap = {};
       videos.forEach(v => {
-        viewsMap[v.channelTitle] = (viewsMap[v.channelTitle] || 0) + v.views;
-        if (!colorMap[v.channelTitle]) colorMap[v.channelTitle] = v.color;
+        const title = v.channelTitle || v.handle;
+        viewsMap[title] = (viewsMap[title] || 0) + v.views;
+        if (!colorMap[title]) colorMap[title] = v.color;
       });
 
       const labels = Object.keys(viewsMap);
