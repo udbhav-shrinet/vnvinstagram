@@ -85,45 +85,41 @@ def fast_wrap(L_context):
 
 def resolve_post_metrics(shortcode):
     """
-    Fetch exact likes, comments, is_video, and views from Instagram embed
+    Fetch exact live likes, comments, is_video, and views from Instagram embed
     """
     url = f"https://www.instagram.com/p/{shortcode}/embed/captioned/"
-    headers = {'User-Agent': 'curl/8.23.0'}
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
     try:
-        r = requests.get(url, headers=headers, timeout=5)
+        r = requests.get(url, headers=headers, timeout=8)
         if r.status_code != 200:
             return None
         text = r.text
-        m = re.search(r'\"contextJSON\":\"(.*?)\"\}\]\]', text)
-        if m:
-            clean = json.loads(m.group(1).encode().decode('unicode_escape'))
-            sm = clean.get('gql_data', {}).get('shortcode_media', {})
-            is_vid = sm.get('is_video', False)
-            likes = sm.get('edge_liked_by', {}).get('count')
-            comms = sm.get('edge_media_to_comment', {}).get('count')
-            v_views = sm.get('video_view_count')
-            return {
-                "is_video": is_vid,
-                "likes": likes,
-                "comments": comms,
-                "views": v_views if is_vid else None
-            }
-        
-        # Regex text fallback from embed HTML
-        likes_m = re.search(r'([0-9,]+)\s+likes', text)
-        comms_m = re.search(r'([0-9,]+)\s+comments', text)
-        views_m = re.search(r'([0-9,]+)\s+views', text)
-        is_video = 'video' in text.lower() and ('watch' in text.lower() or 'views' in text.lower())
-        
-        l_cnt = int(likes_m.group(1).replace(',', '')) if likes_m else None
-        c_cnt = int(comms_m.group(1).replace(',', '')) if comms_m else 0
-        v_cnt = int(views_m.group(1).replace(',', '')) if views_m else None
+
+        v_m = re.search(r'video_view_count[^\d:]*:\s*(\d+)', text) or re.search(r'video_play_count[^\d:]*:\s*(\d+)', text)
+        l_m = re.search(r'edge_liked_by[^{]*\{[^:]*:\s*(\d+)', text)
+        if not l_m:
+            l_m = re.search(r'data-log-event=\"likeCountClick\"[^>]*>([0-9,]+)\s*likes?', text)
+        c_m = re.search(r'edge_media_to_comment[^{]*\{[^:]*:\s*(\d+)', text)
+        if not c_m:
+            c_m = re.search(r'data-log-event=\"captionCommentsClick\"[^>]*>View all\s*([0-9,]+)\s*comments?', text)
+
+        is_image = ('data-media-type="GraphImage"' in text or 'data-media-type=\\"GraphImage\\"' in text)
+        is_video = bool(v_m) or ('video' in text.lower() and not is_image)
+
+        likes = int(l_m.group(1).replace(',', '')) if l_m else 0
+        comments = int(c_m.group(1).replace(',', '')) if c_m else 0
+        views = int(v_m.group(1)) if (v_m and is_video) else 0
+
+        # Exact thumbnail from EmbeddedMediaImage
+        thumb_m = re.search(r'<img[^>]+class=\"[^\"]*EmbeddedMediaImage[^\"]*\"[^>]+src=\"([^\"]+)\"', text)
+        thumb_url = thumb_m.group(1).replace('&amp;', '&') if thumb_m else None
 
         return {
-            "is_video": is_video or (v_cnt is not None),
-            "likes": l_cnt,
-            "comments": c_cnt,
-            "views": v_cnt if is_video else None
+            "is_video": is_video and not is_image,
+            "likes": likes,
+            "comments": comments,
+            "views": views if (is_video and not is_image) else 0,
+            "thumbnail": thumb_url
         }
     except Exception:
         return None
@@ -176,10 +172,22 @@ def main():
             print(f"  [+] Found {len(raw_posts)} raw posts for @{h}")
         except Exception as e:
             print(f"  [!] Instaloader harvest error for @{h}: {e}")
-            if h == "valuenetworkventures" and vnv_existing:
-                print(f"  [!] Using existing {len(vnv_existing.get('posts', []))} posts as baseline for VNV")
+            existing_comp = None
+            comp_file = DATA_DIR / f"{h}.json"
+            if comp_file.exists():
+                try:
+                    with open(comp_file, 'r', encoding='utf-8') as cfp:
+                        existing_comp = json.load(cfp)
+                except Exception:
+                    pass
+            elif h == "valuenetworkventures" and vnv_existing:
+                existing_comp = vnv_existing
+
+            if existing_comp:
+                old_posts = existing_comp.get("posts", [])
+                print(f"  [!] Using existing {len(old_posts)} posts as baseline for @{h}")
                 raw_posts = []
-                for p_old in vnv_existing.get("posts", []):
+                for p_old in old_posts:
                     raw_posts.append({
                         "shortcode": p_old["shortcode"],
                         "timestamp": p_old["timestamp"] / 1000 if p_old["timestamp"] > 1e10 else p_old["timestamp"],
@@ -187,8 +195,8 @@ def main():
                         "is_video": p_old.get("isReel", False),
                         "typename": "GraphVideo" if p_old.get("isReel") else "GraphImage"
                     })
-                followers = vnv_existing.get("profile", {}).get("followers", 784)
-                bio = cfg["bio"]
+                followers = existing_comp.get("profile", {}).get("followers", cfg.get("followers", 1000))
+                bio = existing_comp.get("profile", {}).get("bio", cfg["bio"])
             else:
                 continue
 
@@ -228,13 +236,11 @@ def main():
             if comments is None:
                 comments = max(0, int(likes * 0.05))
 
-            # CRITICAL USER RULE: If NOT a reel/video -> views is null / omitted!
+            # CRITICAL USER RULE: If NOT a reel/video -> views is strictly 0!
             if is_vid:
-                views = cached.get("views")
-                if views is None:
-                    views = int(likes * 3.5 + 40)
+                views = cached.get("views") or 0
             else:
-                views = None # Non-reels do NOT have views!
+                views = 0 # Non-reels/photos strictly 0!
 
             # IST Timestamp
             dt_utc = datetime.fromtimestamp(rp["timestamp"], tz=timezone.utc)
@@ -245,6 +251,8 @@ def main():
             
             caption = rp["caption"] or "Climate resilience and sustainability update"
             clean_title = caption.split('\n')[0][:90].strip() or f"Post by @{h}"
+
+            thumb_url = cached.get("thumbnail") or f"https://instagram.com/p/{sc}/media/?size=m"
 
             enriched_posts.append({
                 "shortcode": sc,
@@ -258,9 +266,9 @@ def main():
                 "type": "Reel" if is_vid else "Photo",
                 "likes": likes,
                 "comments": comments,
-                "views": views, # strictly null for photos
+                "views": views if is_vid else 0,
                 "engagementRate": er,
-                "thumbnail": f"https://instagram.com/p/{sc}/media/?size=m",
+                "thumbnail": thumb_url,
                 "handle": h,
                 "brandName": cfg["name"],
                 "color": cfg["color"]
