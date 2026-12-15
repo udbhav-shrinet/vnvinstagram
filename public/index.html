@@ -224,19 +224,14 @@
       <!-- 3. YouTube Scorecard (Visible when on YouTube Intel) -->
       <div id="top-kpi-youtube" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Channel Views</p>
-          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-top-lifetime-views">215.7K</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Lifetime impressions</p>
-        </div>
-        <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1-Year Uploads</p>
           <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-videos">17 Videos</h3>
-          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">365-day cadence</p>
+          <p class="text-[11px] text-[#ef4444] mt-0.5 font-medium">Filtered output</p>
         </div>
         <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">1Y Release Views</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-views">17.7K</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">Recent video views</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Views</p>
+          <h3 class="text-xl font-bold text-[#ef4444] mt-1 mono-font" id="yt-top-views">17,651</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Filtered video views</p>
         </div>
         <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Video</p>
@@ -244,14 +239,19 @@
           <p class="text-[11px] text-[#71717a] mt-0.5">Organic reach yield</p>
         </div>
         <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Likes</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="yt-top-likes">114</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Audience feedback</p>
+        </div>
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Duration</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-duration">38m</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Webinars & deep dives</p>
+        </div>
+        <div class="kpi-card">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Subscribers</p>
           <h3 class="text-xl font-bold text-[#06b6d4] mt-1 mono-font" id="yt-top-subs">5,450</h3>
           <p class="text-[11px] text-[#71717a] mt-0.5">Aggregate audience</p>
-        </div>
-        <div class="kpi-card">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Top Channel</p>
-          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="yt-top-channel">South Pole</h3>
-          <p class="text-[11px] text-[#71717a] mt-0.5">3.8K subs · 195K views</p>
         </div>
       </div>
 
@@ -997,23 +997,6 @@
         </p>
       </div>
 
-      <!-- YouTube Filter Toolbar (Integrated with Platform Dropdowns) -->
-      <div class="panel-card p-3 flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f8fafc]">
-        <div class="flex items-center space-x-3">
-          <label class="text-[11px] font-semibold text-[#71717a] uppercase">Filter Channel:</label>
-          <select id="filter-youtube-channel" class="text-[11px] py-1 px-2.5 font-medium rounded bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] shadow-sm focus:outline-none cursor-pointer">
-            <option value="all">All Channels (7)</option>
-            <option value="valuenetworkventures">VNV</option>
-            <option value="altcarbon">Alt Carbon</option>
-            <option value="varaha">Varaha</option>
-            <option value="maticarbon">Mati</option>
-            <option value="boomitra">Boomitra</option>
-            <option value="ecosecurities">EcoSecurities</option>
-            <option value="southpole">South Pole</option>
-          </select>
-        </div>
-        <input type="text" id="yt-search" placeholder="Search YouTube titles, keywords..." class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-2.5 py-1 text-xs focus:outline-none focus:border-[#ef4444] w-64">
-      </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="panel-card p-5">
           <h4 class="text-sm font-semibold text-[#09090b] mb-1">YouTube 1-Year Views by Channel</h4>

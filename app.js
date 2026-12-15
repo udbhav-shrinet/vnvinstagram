@@ -2221,7 +2221,22 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   function renderLinkedInRadar() {
     if (!state.linkedinData) return;
     const { companies, posts } = state.linkedinData;
-    const selectedOrg = state.liSelectedOrg || 'all';
+    
+    // Direct mapping from global top handle filter
+    let selectedOrg = 'all';
+    const liMap = {
+      'all': 'all',
+      'valuenetworkventures': 'value-network-ventures',
+      'altcarbonindia': 'alt-carbon',
+      'varaha.earth': 'varaha-carbontech',
+      'boomitrahq': 'boomitra',
+      'southpoleglobal': 'south-pole-global'
+    };
+    if (state.selectedHandles && state.selectedHandles.length === 1 && state.selectedHandles[0] !== 'all') {
+      selectedOrg = liMap[state.selectedHandles[0]] || state.selectedHandles[0];
+    } else if (state.liSelectedOrg) {
+      selectedOrg = state.liSelectedOrg;
+    }
     const query = (state.liSearchQuery || '').toLowerCase();
 
     // 1. Filter posts and companies by selected organization and search query
@@ -2414,7 +2429,22 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   function renderYouTubeIntel() {
     if (!state.youtubeData) return;
     const { channels, videos } = state.youtubeData;
-    const selectedChannel = state.ytSelectedChannel || 'all';
+    
+    // Direct mapping from global top handle filter
+    let selectedChannel = 'all';
+    const ytMap = {
+      'all': 'all',
+      'valuenetworkventures': 'valuenetworkventures',
+      'altcarbonindia': 'altcarbon',
+      'varaha.earth': 'varaha',
+      'boomitrahq': 'boomitra',
+      'southpoleglobal': 'southpole'
+    };
+    if (state.selectedHandles && state.selectedHandles.length === 1 && state.selectedHandles[0] !== 'all') {
+      selectedChannel = ytMap[state.selectedHandles[0]] || state.selectedHandles[0];
+    } else if (state.ytSelectedChannel) {
+      selectedChannel = state.ytSelectedChannel;
+    }
     const query = (state.ytSearchQuery || '').toLowerCase();
 
     // Dynamic filtering per selected channel and search query
@@ -2447,11 +2477,15 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       ? Object.values(channels)
       : (channels[selectedChannel] ? [channels[selectedChannel]] : Object.values(channels));
 
-    // Dynamic YouTube KPI Ribbon
+    // Dynamic YouTube KPI Ribbon (Driven directly by filtered video views)
     const totalVideos = targetVideos.length;
     const totalViews = targetVideos.reduce((sum, v) => sum + (v.views || 0), 0);
     const avgViews = totalVideos ? Math.round(totalViews / totalVideos) : 0;
+    const totalLikes = targetVideos.reduce((sum, v) => sum + (v.likes || 0), 0);
     const topSubs = targetChannels.reduce((sum, c) => sum + (c.subscribers || 0), 0);
+
+    const totalDurationSec = targetVideos.reduce((sum, v) => sum + (v.durationSec || 0), 0);
+    const avgDurationMin = totalVideos ? Math.round(totalDurationSec / totalVideos / 60) : 0;
 
     const ytVideosEl = document.getElementById('yt-top-videos') || document.getElementById('yt-kpi-videos') || document.getElementById('yt-kpi-count');
     if (ytVideosEl) ytVideosEl.textContent = `${totalVideos} Videos`;
@@ -2461,6 +2495,12 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     const ytAvgEl = document.getElementById('yt-top-avg') || document.getElementById('yt-kpi-avg') || document.getElementById('yt-kpi-avg-views');
     if (ytAvgEl) ytAvgEl.textContent = avgViews.toLocaleString();
+
+    const ytLikesEl = document.getElementById('yt-top-likes') || document.getElementById('yt-kpi-likes');
+    if (ytLikesEl) ytLikesEl.textContent = totalLikes.toLocaleString();
+
+    const ytDurationEl = document.getElementById('yt-top-duration') || document.getElementById('yt-kpi-duration');
+    if (ytDurationEl) ytDurationEl.textContent = avgDurationMin ? `${avgDurationMin}m` : (targetVideos[0]?.durationFormatted || '38m');
 
     const ytSubsEl = document.getElementById('yt-top-subs') || document.getElementById('yt-kpi-top-subs');
     if (ytSubsEl) ytSubsEl.textContent = topSubs.toLocaleString();
