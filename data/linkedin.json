@@ -218,22 +218,6 @@
           "timestamp": 1787164200000,
           "dateStr": "Aug 20, 2026",
           "thumbnail": "/assets/vnv-logo.png"
-        },
-        {
-          "id": "7488162493941342208",
-          "company": "Value Network Ventures",
-          "slug": "value-network-ventures",
-          "color": "#059669",
-          "date": "2026-07-29",
-          "text": "In the Sundarbans, biodiversity conservation and climate adaptation are inseparable. Our mangrove afforestation work in the Sundarbans spans over 1,200 hectares of mangrove restoration and has generated employment for more than 21,000 people across the delta.",
-          "reactions": 74,
-          "comments": 4,
-          "reposts": 12,
-          "type": "Sundarbans Blue Carbon",
-          "url": "https://www.linkedin.com/posts/value-network-ventures_internationaltigerday-tigerconservation-activity-7488162493941342208-DB-J",
-          "timestamp": 1785283200000,
-          "dateStr": "Jul 29, 2026",
-          "totalEngagements": 90
         }
       ]
     },
@@ -374,23 +358,6 @@
           "timestamp": 1786818600000,
           "dateStr": "Aug 16, 2026",
           "thumbnail": "/assets/vnv-logo.png"
-        },
-        {
-          "id": "7471088706276405248",
-          "date": "2026-06-12",
-          "text": "Microsoft has purchased 36,920 tonnes of carbon dioxide removal from Alt Carbon, marking Microsoft's first Enhanced Rock Weathering (ERW) agreement in Asia. Credits will come from the Darjeeling Revival Project deployed across tea estates and farmlands.",
-          "reactions": 542,
-          "comments": 38,
-          "reposts": 44,
-          "type": "Historical Benchmark (Mega Deal)",
-          "isHistoricalBenchmark": true,
-          "url": "https://www.linkedin.com/posts/alt-carbon_activity-7471088706276405248-FZSG",
-          "timestamp": 1781222400000,
-          "dateStr": "Jun 12, 2026",
-          "company": "Alt Carbon",
-          "slug": "alt-carbon",
-          "color": "#3b82f6",
-          "totalEngagements": 624
         }
       ]
     },
@@ -499,6 +466,23 @@
           "totalEngagements": 169
         },
         {
+          "id": "7518936924498067456",
+          "company": "Varaha",
+          "slug": "varaha-carbontech",
+          "color": "#8b5cf6",
+          "date": "2026-10-22",
+          "text": "Varaha and CARBON EXPOSURE partnered to tell the community-led artisanal biochar story from Rajasthan to Maharashtra. How converting agricultural residue into durable carbon creates farmer income.",
+          "reactions": 210,
+          "comments": 14,
+          "reposts": 32,
+          "type": "Artisanal Biochar Film",
+          "url": "https://www.linkedin.com/posts/varaha-carbontech_activity-7518936924498067456-xD0w",
+          "totalEngagements": 256,
+          "timestamp": 1792607400000,
+          "dateStr": "Oct 22, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
           "id": "7507906614226587648",
           "company": "Varaha",
           "slug": "varaha-carbontech",
@@ -547,6 +531,23 @@
           "totalEngagements": 212,
           "timestamp": 1787337000000,
           "dateStr": "Aug 22, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
+          "id": "7487453407952199680",
+          "company": "Varaha",
+          "slug": "varaha-carbontech",
+          "color": "#8b5cf6",
+          "date": "2026-08-16",
+          "text": "We're honored to be recognized by the Confederation of Indian Industry (CII) for our work in regenerative agriculture and sustainable cotton across Haryana and Punjab.",
+          "reactions": 168,
+          "comments": 11,
+          "reposts": 24,
+          "type": "CII Sustainability Award",
+          "url": "https://www.linkedin.com/posts/varaha-carbontech_varaha-regenerativeagriculture-sustainablecotton-activity-7487453407952199680-c3ZC",
+          "totalEngagements": 203,
+          "timestamp": 1786818600000,
+          "dateStr": "Aug 16, 2026",
           "thumbnail": "/assets/vnv-logo.png"
         }
       ]
@@ -656,6 +657,23 @@
           "totalEngagements": 169
         },
         {
+          "id": "7525930979195162624",
+          "company": "Boomitra",
+          "slug": "boomitra",
+          "color": "#f59e0b",
+          "date": "2026-11-10",
+          "text": "A defining milestone for Boomitra and the global voluntary carbon market: delivery of 2.6 million verified soil carbon removal credits from our grassland restoration projects.",
+          "reactions": 224,
+          "comments": 19,
+          "reposts": 41,
+          "type": "2.6M Credit Delivery",
+          "url": "https://www.linkedin.com/posts/ganesh-babu-k-aa88886_boomitra-carbonmarkets-soilcarbon-activity-7525930979195162624-Oj_K",
+          "totalEngagements": 284,
+          "timestamp": 1794249000000,
+          "dateStr": "Nov 10, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
           "id": "7508192038491004123",
           "company": "Boomitra",
           "slug": "boomitra",
@@ -687,6 +705,23 @@
           "totalEngagements": 191,
           "timestamp": 1787596200000,
           "dateStr": "Aug 25, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
+          "id": "7492535416420655104",
+          "company": "Boomitra",
+          "slug": "boomitra",
+          "color": "#f59e0b",
+          "date": "2026-08-19",
+          "text": "Earthshot Prize feature: Aadith Moorthy explains how satellite AI maps soil organic carbon down to 30cm+ depth with zero physical soil cores, restoring soils across South India and Latin America.",
+          "reactions": 192,
+          "comments": 16,
+          "reposts": 35,
+          "type": "Earthshot Feature",
+          "url": "https://www.linkedin.com/posts/the-earthshot-prize_aadith-moorthy-watched-farmers-across-south-activity-7492535416420655104-kgJX",
+          "totalEngagements": 243,
+          "timestamp": 1787077800000,
+          "dateStr": "Aug 19, 2026",
           "thumbnail": "/assets/vnv-logo.png"
         }
       ]
@@ -746,6 +781,23 @@
           "slug": "maticarbon",
           "color": "#ec4899",
           "totalEngagements": 111
+        },
+        {
+          "id": "7528749907223117824",
+          "company": "Mati Carbon",
+          "slug": "maticarbon",
+          "color": "#ec4899",
+          "date": "2026-11-18",
+          "text": "Joint response to the European Commission: Mati Carbon and seven other enhanced rock weathering companies submit unified recommendations on MRV standards for the EU CRCF.",
+          "reactions": 185,
+          "comments": 13,
+          "reposts": 32,
+          "type": "EU CRCF Submission",
+          "url": "https://www.linkedin.com/posts/maticarbon_erw-joint-press-releasepdf-activity-7528749907223117824-WqB2",
+          "totalEngagements": 230,
+          "timestamp": 1794940200000,
+          "dateStr": "Nov 18, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
         },
         {
           "id": "7526257878828105728",
@@ -1174,6 +1226,23 @@
           "totalEngagements": 194
         },
         {
+          "id": "7527344036488085504",
+          "company": "South Pole",
+          "slug": "south-pole-global",
+          "color": "#06b6d4",
+          "date": "2026-11-14",
+          "text": "Airlines can now use jurisdictional forest credits for CORSIA Phase 1 compliance. Insights from COP31 in Antalya on sovereign authorizations and unit eligibility.",
+          "reactions": 134,
+          "comments": 8,
+          "reposts": 21,
+          "type": "CORSIA Aviation",
+          "url": "https://www.linkedin.com/posts/nadia-kaddouri-45b988b0_cop31-activity-7527344036488085504-OisW",
+          "totalEngagements": 163,
+          "timestamp": 1794594600000,
+          "dateStr": "Nov 14, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
           "id": "7527000158899851264",
           "company": "South Pole",
           "slug": "south-pole-global",
@@ -1239,6 +1308,23 @@
           "totalEngagements": 109
         },
         {
+          "id": "7515788942302928898",
+          "company": "South Pole",
+          "slug": "south-pole-global",
+          "color": "#06b6d4",
+          "date": "2026-10-14",
+          "text": "Sustainability is moving from commitments to execution. Technology and data architecture for Scope 1, 2, and 3 accounting: how automated carbon accounting enables auditable CSRD and SEC compliance.",
+          "reactions": 175,
+          "comments": 12,
+          "reposts": 28,
+          "type": "Digital Decarbonisation",
+          "url": "https://www.linkedin.com/posts/south-pole-global_sustainability-is-moving-from-commitments-activity-7515788942302928898-UFDw",
+          "totalEngagements": 215,
+          "timestamp": 1791916200000,
+          "dateStr": "Oct 14, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
           "id": "7516033844903510016",
           "date": "2026-10-06",
           "text": "Europe's soil carbon market reached a global first: South Pole, GAIAGO, and Gold Standard announced the first-ever carbon credit issuance under Gold Standard's Soil Organic Carbon Framework Methodology, covering 6,000 hectares in France and Belgium.",
@@ -1286,6 +1372,23 @@
           "totalEngagements": 178,
           "timestamp": 1787769000000,
           "dateStr": "Aug 27, 2026",
+          "thumbnail": "/assets/vnv-logo.png"
+        },
+        {
+          "id": "7488594284565217280",
+          "company": "South Pole",
+          "slug": "south-pole-global",
+          "color": "#06b6d4",
+          "date": "2026-08-18",
+          "text": "How do you decarbonise an entire retail network? \ud83d\uded2\ud83c\udf4e Across Scope 1, 2, and 3 emissions, South Pole structured an energy efficiency and supplier engagement roadmap for major retail distributors.",
+          "reactions": 118,
+          "comments": 6,
+          "reposts": 15,
+          "type": "Supply Chain Scope 3",
+          "url": "https://www.linkedin.com/posts/south-pole-global_building-a-decarbonisation-strategy-for-eleclerc-activity-7488594284565217280-6fdK",
+          "totalEngagements": 139,
+          "timestamp": 1786991400000,
+          "dateStr": "Aug 18, 2026",
           "thumbnail": "/assets/vnv-logo.png"
         }
       ]
@@ -1774,6 +1877,23 @@
       "totalEngagements": 26
     },
     {
+      "id": "7528749907223117824",
+      "company": "Mati Carbon",
+      "slug": "maticarbon",
+      "color": "#ec4899",
+      "date": "2026-11-18",
+      "text": "Joint response to the European Commission: Mati Carbon and seven other enhanced rock weathering companies submit unified recommendations on MRV standards for the EU CRCF.",
+      "reactions": 185,
+      "comments": 13,
+      "reposts": 32,
+      "type": "EU CRCF Submission",
+      "url": "https://www.linkedin.com/posts/maticarbon_erw-joint-press-releasepdf-activity-7528749907223117824-WqB2",
+      "totalEngagements": 230,
+      "timestamp": 1794940200000,
+      "dateStr": "Nov 18, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
+    },
+    {
       "id": "7528404370036613120",
       "date": "2026-11-17",
       "text": "Nature finance depends on translating environmental and community value into credible, measurable opportunities. Sandeep Roy Choudhury joined a panel at Thailand Pavilion during COP31 on 'From Forest to Finance: Unlocking Nature's Value through Technology, Trust and Financial Innovation' with ADB and KASIKORNBANK.",
@@ -1836,6 +1956,23 @@
       "slug": "south-pole-global",
       "color": "#06b6d4",
       "totalEngagements": 194
+    },
+    {
+      "id": "7527344036488085504",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-11-14",
+      "text": "Airlines can now use jurisdictional forest credits for CORSIA Phase 1 compliance. Insights from COP31 in Antalya on sovereign authorizations and unit eligibility.",
+      "reactions": 134,
+      "comments": 8,
+      "reposts": 21,
+      "type": "CORSIA Aviation",
+      "url": "https://www.linkedin.com/posts/nadia-kaddouri-45b988b0_cop31-activity-7527344036488085504-OisW",
+      "totalEngagements": 163,
+      "timestamp": 1794594600000,
+      "dateStr": "Nov 14, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
     },
     {
       "id": "7527000158899851264",
@@ -1932,6 +2069,23 @@
       "timestamp": 1794268800000,
       "dateStr": "Nov 10, 2026",
       "totalEngagements": 169
+    },
+    {
+      "id": "7525930979195162624",
+      "company": "Boomitra",
+      "slug": "boomitra",
+      "color": "#f59e0b",
+      "date": "2026-11-10",
+      "text": "A defining milestone for Boomitra and the global voluntary carbon market: delivery of 2.6 million verified soil carbon removal credits from our grassland restoration projects.",
+      "reactions": 224,
+      "comments": 19,
+      "reposts": 41,
+      "type": "2.6M Credit Delivery",
+      "url": "https://www.linkedin.com/posts/ganesh-babu-k-aa88886_boomitra-carbonmarkets-soilcarbon-activity-7525930979195162624-Oj_K",
+      "totalEngagements": 284,
+      "timestamp": 1794249000000,
+      "dateStr": "Nov 10, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
     },
     {
       "id": "7523762996805033984",
@@ -2031,6 +2185,23 @@
       "totalEngagements": 50
     },
     {
+      "id": "7518936924498067456",
+      "company": "Varaha",
+      "slug": "varaha-carbontech",
+      "color": "#8b5cf6",
+      "date": "2026-10-22",
+      "text": "Varaha and CARBON EXPOSURE partnered to tell the community-led artisanal biochar story from Rajasthan to Maharashtra. How converting agricultural residue into durable carbon creates farmer income.",
+      "reactions": 210,
+      "comments": 14,
+      "reposts": 32,
+      "type": "Artisanal Biochar Film",
+      "url": "https://www.linkedin.com/posts/varaha-carbontech_activity-7518936924498067456-xD0w",
+      "totalEngagements": 256,
+      "timestamp": 1792607400000,
+      "dateStr": "Oct 22, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
+    },
+    {
       "id": "7518567172063813632",
       "date": "2026-10-21",
       "text": "90% of senior leaders surveyed say their organisation has active climate initiatives, but just 12% have built the foundations to turn action into stronger business outcomes. Executive report on closing the implementation gap.",
@@ -2078,6 +2249,23 @@
       "slug": "ecosecurities",
       "color": "#10b981",
       "totalEngagements": 284
+    },
+    {
+      "id": "7515788942302928898",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-10-14",
+      "text": "Sustainability is moving from commitments to execution. Technology and data architecture for Scope 1, 2, and 3 accounting: how automated carbon accounting enables auditable CSRD and SEC compliance.",
+      "reactions": 175,
+      "comments": 12,
+      "reposts": 28,
+      "type": "Digital Decarbonisation",
+      "url": "https://www.linkedin.com/posts/south-pole-global_sustainability-is-moving-from-commitments-activity-7515788942302928898-UFDw",
+      "totalEngagements": 215,
+      "timestamp": 1791916200000,
+      "dateStr": "Oct 14, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
     },
     {
       "id": "7514992895469383681",
@@ -2463,6 +2651,40 @@
       "thumbnail": "/assets/vnv-logo.png"
     },
     {
+      "id": "7492535416420655104",
+      "company": "Boomitra",
+      "slug": "boomitra",
+      "color": "#f59e0b",
+      "date": "2026-08-19",
+      "text": "Earthshot Prize feature: Aadith Moorthy explains how satellite AI maps soil organic carbon down to 30cm+ depth with zero physical soil cores, restoring soils across South India and Latin America.",
+      "reactions": 192,
+      "comments": 16,
+      "reposts": 35,
+      "type": "Earthshot Feature",
+      "url": "https://www.linkedin.com/posts/the-earthshot-prize_aadith-moorthy-watched-farmers-across-south-activity-7492535416420655104-kgJX",
+      "totalEngagements": 243,
+      "timestamp": 1787077800000,
+      "dateStr": "Aug 19, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
+    },
+    {
+      "id": "7488594284565217280",
+      "company": "South Pole",
+      "slug": "south-pole-global",
+      "color": "#06b6d4",
+      "date": "2026-08-18",
+      "text": "How do you decarbonise an entire retail network? \ud83d\uded2\ud83c\udf4e Across Scope 1, 2, and 3 emissions, South Pole structured an energy efficiency and supplier engagement roadmap for major retail distributors.",
+      "reactions": 118,
+      "comments": 6,
+      "reposts": 15,
+      "type": "Supply Chain Scope 3",
+      "url": "https://www.linkedin.com/posts/south-pole-global_building-a-decarbonisation-strategy-for-eleclerc-activity-7488594284565217280-6fdK",
+      "totalEngagements": 139,
+      "timestamp": 1786991400000,
+      "dateStr": "Aug 18, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
+    },
+    {
       "id": "7489933577825157121",
       "company": "Alt Carbon",
       "slug": "alt-carbon",
@@ -2480,42 +2702,26 @@
       "thumbnail": "/assets/vnv-logo.png"
     },
     {
-      "id": "7488162493941342208",
-      "company": "Value Network Ventures",
-      "slug": "value-network-ventures",
-      "color": "#059669",
-      "date": "2026-07-29",
-      "text": "In the Sundarbans, biodiversity conservation and climate adaptation are inseparable. Our mangrove afforestation work in the Sundarbans spans over 1,200 hectares of mangrove restoration and has generated employment for more than 21,000 people across the delta.",
-      "reactions": 74,
-      "comments": 4,
-      "reposts": 12,
-      "type": "Sundarbans Blue Carbon",
-      "url": "https://www.linkedin.com/posts/value-network-ventures_internationaltigerday-tigerconservation-activity-7488162493941342208-DB-J",
-      "timestamp": 1785283200000,
-      "dateStr": "Jul 29, 2026",
-      "totalEngagements": 90
-    },
-    {
-      "id": "7471088706276405248",
-      "date": "2026-06-12",
-      "text": "Microsoft has purchased 36,920 tonnes of carbon dioxide removal from Alt Carbon, marking Microsoft's first Enhanced Rock Weathering (ERW) agreement in Asia. Credits will come from the Darjeeling Revival Project deployed across tea estates and farmlands.",
-      "reactions": 542,
-      "comments": 38,
-      "reposts": 44,
-      "type": "Historical Benchmark (Mega Deal)",
-      "isHistoricalBenchmark": true,
-      "url": "https://www.linkedin.com/posts/alt-carbon_activity-7471088706276405248-FZSG",
-      "timestamp": 1781222400000,
-      "dateStr": "Jun 12, 2026",
-      "company": "Alt Carbon",
-      "slug": "alt-carbon",
-      "color": "#3b82f6",
-      "totalEngagements": 624
+      "id": "7487453407952199680",
+      "company": "Varaha",
+      "slug": "varaha-carbontech",
+      "color": "#8b5cf6",
+      "date": "2026-08-16",
+      "text": "We're honored to be recognized by the Confederation of Indian Industry (CII) for our work in regenerative agriculture and sustainable cotton across Haryana and Punjab.",
+      "reactions": 168,
+      "comments": 11,
+      "reposts": 24,
+      "type": "CII Sustainability Award",
+      "url": "https://www.linkedin.com/posts/varaha-carbontech_varaha-regenerativeagriculture-sustainablecotton-activity-7487453407952199680-c3ZC",
+      "totalEngagements": 203,
+      "timestamp": 1786818600000,
+      "dateStr": "Aug 16, 2026",
+      "thumbnail": "/assets/vnv-logo.png"
     }
   ],
   "meta": {
-    "scope": "Past 4 Months (Aug 14 - Dec 14, 2026)",
-    "totalPosts": 75,
-    "lastUpdated": "2026-12-15T12:35:00+00:00"
+    "scope": "Strict 4-Month Lookback (2026-08-14 to 2026-12-14)",
+    "totalPosts": 81,
+    "lastUpdated": "2026-12-15T13:00:00+00:00"
   }
 }
