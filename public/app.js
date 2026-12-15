@@ -19,7 +19,6 @@
     customStartDate: null,
     customEndDate: null,
     selectedFormat: 'all',
-    selectedAudio: 'all',
     selectedTag: null,
     searchQuery: '',
     currentView: 'dashboard',
@@ -183,14 +182,6 @@
 
     if (state.selectedFormat !== 'all') {
       posts = posts.filter(p => (p.mediaType || 'image').toLowerCase() === state.selectedFormat);
-    }
-
-    if (state.selectedAudio === 'song') {
-      posts = posts.filter(p => p.audio?.hasSong || (p.audio?.title && !p.audio.title.includes('None')));
-    } else if (state.selectedAudio === 'trending') {
-      posts = posts.filter(p => p.audio?.is_trending);
-    } else if (state.selectedAudio === 'voice') {
-      posts = posts.filter(p => !p.audio?.hasSong || p.audio?.is_original || p.audio?.title?.includes('Original'));
     }
 
     if (state.selectedTag) {
@@ -2256,22 +2247,22 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     const totalLiReposts = targetPosts.reduce((sum, p) => sum + (p.reposts || 0), 0);
     const totalEmployees = targetCompanies.reduce((sum, c) => sum + (c.employees || 0), 0);
 
-    const liPostsEl = document.getElementById('li-kpi-posts');
+    const liPostsEl = document.getElementById('li-top-posts') || document.getElementById('li-kpi-posts');
     if (liPostsEl) liPostsEl.textContent = totalLiPosts.toLocaleString();
 
-    const liReactionsEl = document.getElementById('li-kpi-reactions');
+    const liReactionsEl = document.getElementById('li-top-reactions') || document.getElementById('li-kpi-reactions');
     if (liReactionsEl) liReactionsEl.textContent = totalLiReactions.toLocaleString();
 
-    const liAvgEl = document.getElementById('li-kpi-avg-reactions');
+    const liAvgEl = document.getElementById('li-top-avg') || document.getElementById('li-kpi-avg-reactions');
     if (liAvgEl) liAvgEl.textContent = avgLiReactions.toLocaleString();
 
-    const liCommentsEl = document.getElementById('li-kpi-comments');
+    const liCommentsEl = document.getElementById('li-top-comments') || document.getElementById('li-kpi-comments');
     if (liCommentsEl) liCommentsEl.textContent = totalLiComments.toLocaleString();
 
-    const liRepostsEl = document.getElementById('li-kpi-reposts');
+    const liRepostsEl = document.getElementById('li-top-reposts') || document.getElementById('li-kpi-reposts');
     if (liRepostsEl) liRepostsEl.textContent = totalLiReposts.toLocaleString();
 
-    const liWorkforceEl = document.getElementById('li-kpi-employees');
+    const liWorkforceEl = document.getElementById('li-top-employees') || document.getElementById('li-kpi-employees');
     if (liWorkforceEl) liWorkforceEl.textContent = totalEmployees.toLocaleString();
 
     // 3. Follower Chart (Dynamic per selected company)
@@ -2427,16 +2418,16 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     const avgViews = totalVideos ? Math.round(totalViews / totalVideos) : 0;
     const topSubs = targetChannels.reduce((sum, c) => sum + (c.subscribers || 0), 0);
 
-    const ytVideosEl = document.getElementById('yt-kpi-videos') || document.getElementById('yt-kpi-count');
+    const ytVideosEl = document.getElementById('yt-top-videos') || document.getElementById('yt-kpi-videos') || document.getElementById('yt-kpi-count');
     if (ytVideosEl) ytVideosEl.textContent = `${totalVideos} Videos`;
 
-    const ytViewsEl = document.getElementById('yt-kpi-views');
+    const ytViewsEl = document.getElementById('yt-top-views') || document.getElementById('yt-kpi-views');
     if (ytViewsEl) ytViewsEl.textContent = totalViews.toLocaleString();
 
-    const ytAvgEl = document.getElementById('yt-kpi-avg') || document.getElementById('yt-kpi-avg-views');
+    const ytAvgEl = document.getElementById('yt-top-avg') || document.getElementById('yt-kpi-avg') || document.getElementById('yt-kpi-avg-views');
     if (ytAvgEl) ytAvgEl.textContent = avgViews.toLocaleString();
 
-    const ytSubsEl = document.getElementById('yt-kpi-top-subs');
+    const ytSubsEl = document.getElementById('yt-top-subs') || document.getElementById('yt-kpi-top-subs');
     if (ytSubsEl) ytSubsEl.textContent = topSubs.toLocaleString();
 
     // 1. YouTube Views Chart
