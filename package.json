@@ -1,7 +1,7 @@
 {
   "name": "vnvinstagram",
   "version": "1.0.0",
-  "description": "Instagram Primitive Intelligence & Performance Dashboard for VNV • Value Network Ventures",
+  "description": "VNV Intelligence Benchmark — Cross-Platform Performance & Competitive Telemetry for VNV and Industry Peers",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

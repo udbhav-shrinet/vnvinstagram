@@ -1,8 +1,8 @@
-# VNV Instagram Dashboard (vnvinstagram) 🌿📊
+# VNV Intelligence Benchmark (vnvinstagram) 🌿📊
 
-> **Instagram Primitive Intelligence, Temporal Cadence & Performance Dashboard for VNV • Value Network Ventures (@valuenetworkventures)**
+> **Cross-Platform Competitive Intelligence & Telemetry Benchmark for VNV • Value Network Ventures (@valuenetworkventures) and Industry Peers**
 
-VNV Instagram Dashboard is a specialized creator analytics and primitive intelligence engine built for **VNV • Value Network Ventures** (`@valuenetworkventures`). It ingests authentic live timeline data directly from Instagram using reverse-engineered GraphQL queries and Instagram snowflake ID decoders, computing statistical primitives, temporal cadences, lexical distributions, content segmentation, and Google TimesFM trend velocity forecasts across 370+ posts.
+VNV Intelligence Benchmark is a specialized cross-platform creator analytics and market intelligence engine built for **VNV • Value Network Ventures** (`@valuenetworkventures`) and peer climate tech leaders across **Instagram, LinkedIn, and YouTube**.
 
 ---
 
